@@ -1,680 +1,630 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SEBA HSLC Voice Change PYQ Practice (1998 - 2026)</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="[https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap)" rel="stylesheet">
-    <link rel="stylesheet" href="[https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css](https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css)">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8fafc;
-        }
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f1f5f9;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
-        }
-        .fade-in {
-            animation: fadeIn 0.2s ease-in-out;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-3px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HSLC Voice Change PYQ (1998–2026)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #eff6ff;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --err-bg: #fee2e2;
+      --err-text: #991b1b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto 40px;
+    }
+
+    .top-bar {
+      background: linear-gradient(135deg, #0f172a, #1d4ed8);
+      color: #ffffff;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.1);
+    }
+
+    .top-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .top-bar h1 {
+      margin: 0 0 6px;
+      font-size: clamp(22px, 5vw, 30px);
+      line-height: 1.2;
+    }
+
+    .top-bar p {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: #dbeafe;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-white {
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-active {
+      background: #93c5fd;
+      color: #0f172a;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: var(--soft);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .stats {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .stat-title {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stat-num {
+      font-size: 24px;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .filters {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      background: var(--soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 13px;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font: inherit;
+      font-size: 14px;
+    }
+
+    .q-list {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .q-num {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 14px;
+    }
+
+    .q-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .q-year {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .q-text {
+      margin: 6px 0 12px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .opt {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--soft);
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .ans-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font: inherit;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .msg {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .msg.show {
+      display: block;
+    }
+
+    .msg.ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .msg.err {
+      background: var(--err-bg);
+      color: var(--err-text);
+    }
+
+    .msg.info {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .rev-ans {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      font-size: 14px;
+    }
+  </style>
 </head>
-<body class="text-slate-800 antialiased min-h-screen flex flex-col">
-
-    <!-- Top Navigation & Header -->
-    <header class="bg-gradient-to-r from-indigo-700 via-blue-700 to-indigo-800 text-white shadow-lg sticky top-0 z-30">
-        <div class="max-w-6xl mx-auto px-4 py-4 sm:py-5">
-            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                <div>
-                    <div class="flex items-center gap-2">
-                        <span class="bg-amber-400 text-indigo-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider">SEBA Class X</span>
-                        <span class="text-indigo-200 text-xs font-medium">1998 – 2026 Archive</span>
-                    </div>
-                    <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight mt-1">
-                        <i class="fa-solid fa-graduation-cap mr-2 text-amber-300"></i>HSLC Voice Change PYQ Server
-                    </h1>
-                </div>
-
-                <div class="flex flex-wrap items-center gap-2">
-                    <div class="bg-indigo-900/60 p-1 rounded-xl flex items-center border border-indigo-500/40">
-                        <button id="btnPracticeMode" type="button" onclick="setMode('practice')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-indigo-800 shadow-sm cursor-pointer">
-                            <i class="fa-solid fa-pen-to-square mr-1.5"></i>Practice Mode
-                        </button>
-                        <button id="btnRevisionMode" type="button" onclick="setMode('revision')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-indigo-100 hover:text-white cursor-pointer">
-                            <i class="fa-solid fa-book-open mr-1.5"></i>Revision (All Ans)
-                        </button>
-                    </div>
-                    <button type="button" onclick="toggleServerModal(true)" class="bg-emerald-500 hover:bg-emerald-600 text-white px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold shadow transition flex items-center gap-1.5 cursor-pointer">
-                        <i class="fa-solid fa-server"></i>
-                        <span class="hidden sm:inline">Host on Server</span>
-                        <span class="sm:hidden">Server</span>
-                    </button>
-                </div>
-            </div>
-        </div>
+<body>
+  <div class="wrap">
+    <header class="top-bar">
+      <div class="top-tag">SEBA Class X 1998 – 2026 Archive</div>
+      <h1>HSLC Voice Change PYQ</h1>
+      <p>Mobile-friendly practice &amp; revision for SEBA Class 10 students.</p>
+      <div class="btn-row">
+        <button id="practiceBtn" class="btn-white btn-active" type="button">Practice Mode</button>
+        <button id="revisionBtn" class="btn-outline" type="button">Revision (All Ans)</button>
+        <button id="resetBtn" class="btn-outline" type="button">Reset</button>
+      </div>
     </header>
 
-    <!-- Live Scoreboard & Filter Controls -->
-    <section class="bg-white border-b border-slate-200 shadow-sm">
-        <div class="max-w-6xl mx-auto px-4 py-4">
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
-                <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 flex items-center justify-between">
-                    <div>
-                        <p class="text-xs text-slate-500 font-medium">Total Questions</p>
-                        <p id="statTotal" class="text-lg sm:text-xl font-bold text-slate-800">52</p>
-                    </div>
-                    <div class="w-9 h-9 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center">
-                        <i class="fa-solid fa-list-ol"></i>
-                    </div>
-                </div>
-                <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 flex items-center justify-between">
-                    <div>
-                        <p class="text-xs text-slate-500 font-medium">Attempted</p>
-                        <p id="statAttempted" class="text-lg sm:text-xl font-bold text-blue-600">0</p>
-                    </div>
-                    <div class="w-9 h-9 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center">
-                        <i class="fa-solid fa-check-double"></i>
-                    </div>
-                </div>
-                <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 flex items-center justify-between">
-                    <div>
-                        <p class="text-xs text-slate-500 font-medium">Correct</p>
-                        <p id="statCorrect" class="text-lg sm:text-xl font-bold text-emerald-600">0</p>
-                    </div>
-                    <div class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center">
-                        <i class="fa-solid fa-trophy"></i>
-                    </div>
-                </div>
-                <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 flex items-center justify-between">
-                    <div>
-                        <p class="text-xs text-slate-500 font-medium">Accuracy</p>
-                        <p id="statAccuracy" class="text-lg sm:text-xl font-bold text-amber-600">0%</p>
-                    </div>
-                    <button type="button" onclick="resetProgress()" title="Reset Score" class="w-9 h-9 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-600 flex items-center justify-center transition cursor-pointer">
-                        <i class="fa-solid fa-rotate-right"></i>
-                    </button>
-                </div>
-            </div>
-
-            <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
-                <div class="flex flex-wrap gap-1.5" id="filterContainer">
-                    <button type="button" onclick="setFilter('all')" data-filter="all" class="filter-btn active px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition cursor-pointer">All (1998–2026)</button>
-                    <button type="button" onclick="setFilter('1998-2005')" data-filter="1998-2005" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">1998 – 2005</button>
-                    <button type="button" onclick="setFilter('2006-2015')" data-filter="2006-2015" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">2006 – 2015</button>
-                    <button type="button" onclick="setFilter('2016-2026')" data-filter="2016-2026" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">2016 – 2026</button>
-                    <button type="button" onclick="setFilter('mcq')" data-filter="mcq" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-100 text-amber-800 hover:bg-amber-200 transition cursor-pointer">MCQs Only (2023–25)</button>
-                </div>
-
-                <div class="relative w-full md:w-72">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-                    <input type="text" id="searchInput" oninput="renderQuestions()" placeholder="Search year or sentence..." class="w-full pl-9 pr-4 py-2 bg-slate-100 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition">
-                </div>
-            </div>
-        </div>
+    <section class="stats">
+      <div class="stat-box">
+        <div class="stat-title">Total Questions</div>
+        <div id="totalCount" class="stat-num">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-title">Attempted</div>
+        <div id="attemptedCount" class="stat-num">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-title">Correct</div>
+        <div id="correctCount" class="stat-num">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-title">Accuracy</div>
+        <div id="accuracyVal" class="stat-num">0%</div>
+      </div>
     </section>
 
-    <!-- Main Questions Feed -->
-    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
-        <div id="questionsList" class="space-y-6"></div>
-        
-        <div id="emptyState" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200">
-            <i class="fa-regular fa-folder-open text-4xl text-slate-300 mb-3"></i>
-            <h3 class="text-lg font-bold text-slate-700">No matching questions found</h3>
-            <p class="text-sm text-slate-500 mt-1">Try clearing your search filter or selecting "All (1998–2026)".</p>
-        </div>
-    </main>
+    <section class="filters">
+      <div id="filterChips" class="chips">
+        <button class="chip active" data-range="all" type="button">All (1998–2026)</button>
+        <button class="chip" data-range="1998-2005" type="button">1998 – 2005</button>
+        <button class="chip" data-range="2006-2015" type="button">2006 – 2015</button>
+        <button class="chip" data-range="2016-2026" type="button">2016 – 2026</button>
+        <button class="chip" data-range="mcq" type="button">MCQs Only (2023–25)</button>
+      </div>
+      <input id="searchBox" class="search-box" type="search" placeholder="Search year or sentence..." />
+    </section>
 
-    <!-- Footer -->
-    <footer class="bg-slate-900 text-slate-400 py-6 mt-12 text-center text-xs sm:text-sm">
-        <div class="max-w-6xl mx-auto px-4">
-            <p class="font-medium text-slate-300">SEBA HSLC Class X English Grammar — Voice Change Question Bank (1998–2026)</p>
-            <p class="mt-1 text-slate-500">All 28 Exam Sets Included • Instant Answer Verification • Mobile & Server Ready</p>
-        </div>
-    </footer>
+    <main id="listArea" class="q-list"></main>
+  </div>
 
-    <!-- Server Hosting & Download Guide Modal -->
-    <div id="serverModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 fade-in">
-            <div class="p-5 border-b border-slate-200 flex items-center justify-between sticky top-0 bg-white z-10">
-                <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-                    <i class="fa-solid fa-server text-emerald-600"></i> Run on Local / Cloud Server
-                </h2>
-                <button type="button" onclick="toggleServerModal(false)" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
+  <script>
+    const QUESTIONS = [
+      { id: 1, year: 1998, label: "H.S.L.C. - 1998 (i)", type: "subjective", q: "We have completed the arrangements for the fair.", ans: ["the arrangements for the fair have been completed by us"] },
+      { id: 2, year: 1998, label: "H.S.L.C. - 1998 (ii)", type: "subjective", q: "The patient is being examined by a doctor.", ans: ["a doctor is examining the patient"] },
+      { id: 3, year: 1999, label: "H.S.L.C. - 1999 (i)", type: "subjective", q: "The dog bites strangers.", ans: ["strangers are bitten by the dog"] },
+      { id: 4, year: 1999, label: "H.S.L.C. - 1999 (ii)", type: "subjective", q: "He was taken to hospital.", ans: ["they took him to hospital", "someone took him to hospital"] },
+      { id: 5, year: 2000, label: "H.S.L.C. - 2000 (i)", type: "subjective", q: "You should not raise this question now.", ans: ["this question should not be raised by you now"] },
+      { id: 6, year: 2000, label: "H.S.L.C. - 2000 (ii)", type: "subjective", q: "The bridge was completed in a record time.", ans: ["they completed the bridge in a record time", "the workers completed the bridge in a record time"] },
+      { id: 7, year: 2001, label: "H.S.L.C. - 2001 (i)", type: "subjective", q: "They say that he is a saint.", ans: ["it is said that he is a saint", "he is said to be a saint"] },
+      { id: 8, year: 2001, label: "H.S.L.C. - 2001 (ii)", type: "subjective", q: "Was a tiger killed by the hunter?", ans: ["did the hunter kill a tiger"] },
+      { id: 9, year: 2002, label: "H.S.L.C. - 2002 (i)", type: "subjective", q: "People speak English all over the world.", ans: ["english is spoken all over the world"] },
+      { id: 10, year: 2002, label: "H.S.L.C. - 2002 (ii)", type: "subjective", q: "The stage was decorated by the students.", ans: ["the students decorated the stage"] },
+      { id: 11, year: 2003, label: "H.S.L.C. - 2003 (i)", type: "subjective", q: "A doctor is examining the patients.", ans: ["the patients are being examined by a doctor"] },
+      { id: 12, year: 2003, label: "H.S.L.C. - 2003 (ii)", type: "subjective", q: "The tiger was killed by the hunter.", ans: ["the hunter killed the tiger"] },
+      { id: 13, year: 2004, label: "H.S.L.C. - 2004 (i)", type: "subjective", q: "Some boys broke the window panes.", ans: ["the window panes were broken by some boys"] },
+      { id: 14, year: 2004, label: "H.S.L.C. - 2004 (ii)", type: "subjective", q: "They have completed the work.", ans: ["the work has been completed by them"] },
+      { id: 15, year: 2005, label: "H.S.L.C. - 2005 (a)", type: "subjective", q: "The teacher is correcting our copies.", ans: ["our copies are being corrected by the teacher"] },
+      { id: 16, year: 2005, label: "H.S.L.C. - 2005 (b)", type: "subjective", q: "My book has been stolen.", ans: ["someone has stolen my book"] },
+      { id: 17, year: 2006, label: "H.S.L.C. - 2006 (a)", type: "subjective", q: "Our teacher buys books every month.", ans: ["books are bought by our teacher every month"] },
+      { id: 18, year: 2006, label: "H.S.L.C. - 2006 (b)", type: "subjective", q: "I do not know his address.", ans: ["his address is not known to me"] },
+      { id: 19, year: 2007, label: "H.S.L.C. - 2007 (a)", type: "subjective", q: "I have posted the letters.", ans: ["the letters have been posted by me"] },
+      { id: 20, year: 2007, label: "H.S.L.C. - 2007 (b)", type: "subjective", q: "The lady helps the poor.", ans: ["the poor are helped by the lady"] },
+      { id: 21, year: 2008, label: "H.S.L.C. - 2008 (a)", type: "subjective", q: "He is writing a letter.", ans: ["a letter is being written by him"] },
+      { id: 22, year: 2008, label: "H.S.L.C. - 2008 (b)", type: "subjective", q: "The hunter killed the tiger.", ans: ["the tiger was killed by the hunter"] },
+      { id: 23, year: 2009, label: "H.S.L.C. - 2009 (a)", type: "subjective", q: "The workers repaired the bridge.", ans: ["the bridge was repaired by the workers"] },
+      { id: 24, year: 2009, label: "H.S.L.C. - 2009 (b)", type: "subjective", q: "I have bought a few books.", ans: ["a few books have been bought by me"] },
+      { id: 25, year: 2010, label: "H.S.L.C. - 2010 (a)", type: "subjective", q: "We discussed the matter thoroughly.", ans: ["the matter was discussed thoroughly by us"] },
+      { id: 26, year: 2010, label: "H.S.L.C. - 2010 (b)", type: "subjective", q: "I delivered all the letters.", ans: ["all the letters were delivered by me"] },
+      { id: 27, year: 2011, label: "H.S.L.C. - 2011 (a)", type: "subjective", q: "The members elected him secretary.", ans: ["he was elected secretary by the members"] },
+      { id: 28, year: 2011, label: "H.S.L.C. - 2011 (b)", type: "subjective", q: "The grandmother looks after the child.", ans: ["the child is looked after by the grandmother"] },
+      { id: 29, year: 2012, label: "H.S.L.C. - 2012 (a)", type: "subjective", q: "Children like sweets.", ans: ["sweets are liked by children"] },
+      { id: 30, year: 2012, label: "H.S.L.C. - 2012 (b)", type: "subjective", q: "By whom can this be done?", ans: ["who can do this"] },
+      { id: 31, year: 2014, label: "H.S.L.C. - 2014 (a)", type: "subjective", q: "Accidents are caused by carelessness.", ans: ["carelessness causes accidents"] },
+      { id: 32, year: 2014, label: "H.S.L.C. - 2014 (b)", type: "subjective", q: "Who did this work?", ans: ["by whom was this work done"] },
+      { id: 33, year: 2015, label: "H.S.L.C. - 2015 (a)", type: "subjective", q: "We were surprised at his conduct.", ans: ["his conduct surprised us"] },
+      { id: 34, year: 2015, label: "H.S.L.C. - 2015 (b)", type: "subjective", q: "Why did your father refuse such an honourable job?", ans: ["why was such an honourable job refused by your father"] },
+      { id: 35, year: 2016, label: "H.S.L.C. - 2016 (a)", type: "subjective", q: "The students elected him secretary.", ans: ["he was elected secretary by the students"] },
+      { id: 36, year: 2016, label: "H.S.L.C. - 2016 (b)", type: "subjective", q: "The stage was decorated by the students.", ans: ["the students decorated the stage"] },
+      { id: 37, year: 2017, label: "H.S.L.C. - 2017 (a)", type: "subjective", q: "People speak English all over the world.", ans: ["english is spoken all over the world"] },
+      { id: 38, year: 2017, label: "H.S.L.C. - 2017 (b)", type: "subjective", q: "America was discovered by Columbus.", ans: ["columbus discovered america"] },
+      { id: 39, year: 2018, label: "H.S.L.C. - 2018 (a)", type: "subjective", q: "The letters have been posted.", ans: ["someone has posted the letters"] },
+      { id: 40, year: 2018, label: "H.S.L.C. - 2018 (b)", type: "subjective", q: "He did the work alone.", ans: ["the work was done alone by him"] },
+      { id: 41, year: 2019, label: "H.S.L.C. - 2019 (a)", type: "subjective", q: "I have lost my English textbook.", ans: ["my english textbook has been lost by me"] },
+      { id: 42, year: 2019, label: "H.S.L.C. - 2019 (b)", type: "subjective", q: "He was punished for his misconduct.", ans: ["the teacher punished him for his misconduct", "they punished him for his misconduct"] },
+      { id: 43, year: 2020, label: "H.S.L.C. - 2020 (a)", type: "subjective", q: "I do not know his brother.", ans: ["his brother is not known to me"] },
+      { id: 44, year: 2020, label: "H.S.L.C. - 2020 (b)", type: "subjective", q: "English is spoken by many people all over the world.", ans: ["many people speak english all over the world"] },
+      { id: 45, year: 2022, label: "H.S.L.C. - 2022 (a)", type: "subjective", q: "Shakespeare wrote the play, Hamlet.", ans: ["the play hamlet was written by shakespeare"] },
+      { id: 46, year: 2022, label: "H.S.L.C. - 2022 (b)", type: "subjective", q: "My pen has been stolen.", ans: ["someone has stolen my pen"] },
+      { id: 47, year: 2023, label: "H.S.L.C. - 2023 (a)", type: "subjective", q: "Whom did you call? (Change into Passive)", ans: ["who was called by you"] },
+      { id: 48, year: 2023, label: "H.S.L.C. - 2023 (b)", type: "subjective", q: "The glass was not broken by the boy. (Change into Active)", ans: ["the boy did not break the glass"] },
+      {
+        id: 49,
+        year: 2023,
+        label: "H.S.L.C. - 2023 (MCQ)",
+        type: "mcq",
+        q: "\"He was writing a letter.\" Choose the correct passive voice form for the given sentence.",
+        options: [
+          "A letter was being written by him.",
+          "A letter was wrote by him.",
+          "He wrote a letter.",
+          "He was being writing a letter."
+        ],
+        ans: ["a letter was being written by him"]
+      },
+      {
+        id: 50,
+        year: 2024,
+        label: "H.S.L.C. - 2024 (MCQ)",
+        type: "mcq",
+        q: "\"Let the door be closed.\" Choose the correct active voice form for the given sentence.",
+        options: [
+          "You closed the door.",
+          "Closed the door.",
+          "Door closed please.",
+          "Close the door."
+        ],
+        ans: ["close the door"]
+      },
+      {
+        id: 51,
+        year: 2025,
+        label: "H.S.L.C. - 2025 (MCQ)",
+        type: "mcq",
+        q: "Choose the option that correctly changes the voice of the given sentence: I cooked all the dessert items served yesterday.",
+        options: [
+          "All the dessert items served yesterday were cooked by me.",
+          "All the dessert items served yesterday were my cooking.",
+          "All the dessert items are cooked by me which were served yesterday.",
+          "All the dessert items cooked by me was served yesterday."
+        ],
+        ans: ["all the dessert items served yesterday were cooked by me"]
+      },
+      {
+        id: 52,
+        year: 2026,
+        label: "H.S.L.C. - 2026",
+        type: "subjective",
+        q: "Turn the sentence into passive voice: Very few people enjoy Harold Pinter's black comedy.",
+        ans: ["harold pinters black comedy is enjoyed by very few people"]
+      }
+    ];
+
+    const STORE_KEY = "seba_voice_pyq_v2";
+    let mode = "practice";
+    let range = "all";
+    let query = "";
+    let progress = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+
+    function norm(s) {
+      return (s || "").toLowerCase().replace(/[^a-z0-9\s]/g, "").replace(/\s+/g, " ").trim();
+    }
+
+    function esc(s) {
+      return String(s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function save() {
+      localStorage.setItem(STORE_KEY, JSON.stringify(progress));
+    }
+
+    function updateStats() {
+      const vals = Object.values(progress);
+      const attempted = vals.filter((x) => x.done).length;
+      const correct = vals.filter((x) => x.ok).length;
+      const acc = attempted ? Math.round((correct / attempted) * 100) : 0;
+
+      document.getElementById("totalCount").textContent = QUESTIONS.length;
+      document.getElementById("attemptedCount").textContent = attempted;
+      document.getElementById("correctCount").textContent = correct;
+      document.getElementById("accuracyVal").textContent = acc + "%";
+    }
+
+    function filteredList() {
+      const q = norm(query);
+      return QUESTIONS.filter((item) => {
+        if (range === "1998-2005" && (item.year < 1998 || item.year > 2005)) return false;
+        if (range === "2006-2015" && (item.year < 2006 || item.year > 2015)) return false;
+        if (range === "2016-2026" && (item.year < 2016 || item.year > 2026)) return false;
+        if (range === "mcq" && item.type !== "mcq") return false;
+        if (!q) return true;
+        return norm(item.label + " " + item.q).includes(q);
+      });
+    }
+
+    function render() {
+      updateStats();
+      const area = document.getElementById("listArea");
+      const items = filteredList();
+
+      if (!items.length) {
+        area.innerHTML = '<div class="q-card">No matching questions found.</div>';
+        return;
+      }
+
+      area.innerHTML = items.map((item, idx) => {
+        const p = progress[item.id] || {};
+        const ansText = item.ans[0] || "";
+
+        let bodyHtml = "";
+        if (mode === "revision") {
+          bodyHtml = `<div class="rev-ans"><strong>Answer:</strong> ${esc(ansText)}</div>`;
+        } else if (item.type === "mcq" && item.options) {
+          bodyHtml = `
+            <div class="opts">
+              ${item.options.map((opt) => `
+                <label class="opt">
+                  <input type="radio" name="q_${item.id}" value="${esc(opt)}" ${p.val === opt ? "checked" : ""} />
+                  <span>${esc(opt)}</span>
+                </label>
+              `).join("")}
             </div>
-            <div class="p-5 space-y-4 text-sm text-slate-600">
-                <p>Yeh poora web app ek single self-contained file hai. Aap ise apne computer, local Wi-Fi server (students ke liye), ya online hosting par aasani se chala sakte hain:</p>
-                
-                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
-                    <h3 class="font-bold text-slate-800 mb-1">1. Download Standalone HTML File</h3>
-                    <p class="text-xs mb-3">Is file ko <code class="bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">index.html</code> naam se save karein:</p>
-                    <button type="button" onclick="downloadStandaloneHTML()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-xs font-semibold shadow transition inline-flex items-center gap-2 cursor-pointer">
-                        <i class="fa-solid fa-download"></i> Download index.html
-                    </button>
-                </div>
-
-                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
-                    <h3 class="font-bold text-slate-800 mb-1">2. Instant Python Server (Classroom / Lab Wi-Fi)</h3>
-                    <p class="text-xs mb-2">Folder mein terminal khol kar yeh command run karein aur mobile browsers par IP address open karein:</p>
-                    <pre class="bg-slate-900 text-emerald-400 p-3 rounded-lg text-xs overflow-x-auto">python -m http.server 8000</pre>
-                </div>
-
-                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
-                    <h3 class="font-bold text-slate-800 mb-1">3. Free Online Hosting (24/7 Live Link)</h3>
-                    <ul class="list-disc list-inside text-xs space-y-1">
-                        <li><strong>GitHub + Netlify / Vercel:</strong> Repository mein <code class="bg-slate-200 px-1 rounded">index.html</code> upload karke free live link banayein.</li>
-                        <li><strong>Netlify Drop:</strong> <span class="text-slate-700">[app.netlify.com/drop](https://app.netlify.com/drop)</span> par jaakar file upload karein.</li>
-                    </ul>
-                </div>
+            <div class="btn-row">
+              <button class="btn-primary check-btn" data-id="${item.id}" type="button">Check Answer</button>
+              <button class="btn-secondary show-btn" data-id="${item.id}" type="button">Show Answer</button>
             </div>
-        </div>
-    </div>
-
-    <!-- Toast Notification Box -->
-    <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl text-sm font-medium flex items-center gap-2.5 fade-in">
-        <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400"></i>
-        <span id="toastMsg">Notification</span>
-    </div>
-
-    <script>
-        const pyqData = [
-            {
-                groupNo: 1, year: 1998, title: "H.S.L.C. – 1998", instruction: "Change the voice of :", era: "1998-2005",
-                questions: [
-                    { id: "1998_1", label: "(i)", type: "text", q: "We have completed the arrangements for the fair.", answers: ["The arrangements for the fair have been completed by us."], rule: "Present Perfect Active (have completed) → Passive (have been completed)." },
-                    { id: "1998_2", label: "(ii)", type: "text", q: "The patient is being examined by a doctor.", answers: ["A doctor is examining the patient."], rule: "Present Continuous Passive (is being examined) → Active (is examining)." }
-                ]
-            },
-            {
-                groupNo: 2, year: 1999, title: "H.S.L.C. – 1999", instruction: "Change the voice of :", era: "1998-2005",
-                questions: [
-                    { id: "1999_1", label: "(i)", type: "text", q: "The dog bites strangers.", answers: ["Strangers are bitten by the dog."], rule: "Simple Present Active (bites) → Passive (are bitten)." },
-                    { id: "1999_2", label: "(ii)", type: "text", q: "He was taken to hospital.", answers: ["Someone took him to hospital.", "They took him to hospital.", "People took him to hospital.", "Someone took him to the hospital.", "They took him to the hospital."], rule: "Simple Past Passive without agent → Add subject ('Someone' or 'They') + V2 (took)." }
-                ]
-            },
-            {
-                groupNo: 3, year: 2000, title: "H.S.L.C. – 2000", instruction: "Change the voice of :", era: "1998-2005",
-                questions: [
-                    { id: "2000_1", label: "(i)", type: "text", q: "You should not raise this question now.", answers: ["This question should not be raised by you now."], rule: "Modal Auxiliary (should not + V1) → Passive (should not be + V3)." },
-                    { id: "2000_2", label: "(ii)", type: "text", q: "The bridge was completed in a record time.", answers: ["They completed the bridge in a record time.", "The workers completed the bridge in a record time.", "Engineers completed the bridge in a record time.", "Someone completed the bridge in a record time."], rule: "Simple Past Passive without 'by' agent → Supply a suitable subject ('They' or 'The workers') + completed." }
-                ]
-            },
-            {
-                groupNo: 4, year: 2001, title: "H.S.L.C. – 2001", instruction: "Change the voice of :", era: "1998-2005",
-                questions: [
-                    { id: "2001_1", label: "(i)", type: "text", q: "They say that he is a saint.", answers: ["It is said that he is a saint.", "He is said to be a saint."], rule: "Complex sentence with 'They say that...' becomes 'It is said that...' or 'He is said to be...'." },
-                    { id: "2001_2", label: "(ii)", type: "text", q: "Was a tiger killed by the hunter?", answers: ["Did the hunter kill a tiger?"], rule: "Interrogative Simple Past Passive (Was + obj + V3) → Active (Did + sub + V1 + obj?)." }
-                ]
-            },
-            {
-                groupNo: 5, year: 2002, title: "H.S.L.C. – 2002", instruction: "Change the voice of :", era: "1998-2005",
-                questions: [
-                    { id: "2002_1", label: "(i)", type: "text", q: "People speak English all over the world.", answers: ["English is spoken all over the world.", "English is spoken all over the world by people."], rule: "Simple Present Active → Passive. 'by people' is usually omitted." },
-                    { id: "2002_2", label: "(ii)", type: "text", q: "The stage was decorated by the students.", answers: ["The students decorated the stage."], rule: "Simple Past Passive (was decorated) → Active (decorated)." }
-                ]
-            },
-            {
-                groupNo: 6, year: 2003, title: "H.S.L.C. – 2003", instruction: "Change the voice of :", era: "1998-2005",
-                questions: [
-                    { id: "2003_1", label: "(i)", type: "text", q: "A doctor is examining the patients.", answers: ["The patients are being examined by a doctor."], rule: "Present Continuous Active (is examining) → Passive (are being examined)." },
-                    { id: "2003_2", label: "(ii)", type: "text", q: "The tiger was killed by the hunter.", answers: ["The hunter killed the tiger."], rule: "Simple Past Passive (was killed) → Active (killed)." }
-                ]
-            },
-            {
-                groupNo: 7, year: 2004, title: "H.S.L.C. – 2004", instruction: "Change the voice of :", era: "1998-2005",
-                questions: [
-                    { id: "2004_1", label: "(i)", type: "text", q: "Some boys broke the window panes.", answers: ["The window panes were broken by some boys."], rule: "Simple Past Active (broke) → Passive (were broken)." },
-                    { id: "2004_2", label: "(ii)", type: "text", q: "They have completed the work.", answers: ["The work has been completed by them."], rule: "Present Perfect Active (have completed) → Passive (has been completed)." }
-                ]
-            },
-            {
-                groupNo: 8, year: 2005, title: "H.S.L.C. – 2005", instruction: "Change the voice of :", era: "1998-2005",
-                questions: [
-                    { id: "2005_a", label: "(a)", type: "text", q: "The teacher is correcting our copies.", answers: ["Our copies are being corrected by the teacher."], rule: "Present Continuous Active (is correcting) → Passive (are being corrected)." },
-                    { id: "2005_b", label: "(b)", type: "text", q: "My book has been stolen.", answers: ["Someone has stolen my book."], rule: "Present Perfect Passive without agent → Add 'Someone has stolen' + object." }
-                ]
-            },
-            {
-                groupNo: 9, year: 2006, title: "H.S.L.C. – 2006", instruction: "Change the voice of :", era: "2006-2015",
-                questions: [
-                    { id: "2006_a", label: "(a)", type: "text", q: "Our teacher buys books every month.", answers: ["Books are bought by our teacher every month.", "Books are bought every month by our teacher."], rule: "Simple Present Active (buys) → Passive (are bought)." },
-                    { id: "2006_b", label: "(b)", type: "text", q: "I do not know his address.", answers: ["His address is not known to me."], rule: "Simple Present negative passive uses 'to' instead of 'by' with 'known'." }
-                ]
-            },
-            {
-                groupNo: 10, year: 2007, title: "H.S.L.C. – 2007", instruction: "Change the voice of :", era: "2006-2015",
-                questions: [
-                    { id: "2007_a", label: "(a)", type: "text", q: "I have posted the letters.", answers: ["The letters have been posted by me."], rule: "Present Perfect Active (have posted) → Passive (have been posted)." },
-                    { id: "2007_b", label: "(b)", type: "text", q: "The lady helps the poor.", answers: ["The poor are helped by the lady."], rule: "'The poor' denotes a plural class, so plural verb 'are helped' is used." }
-                ]
-            },
-            {
-                groupNo: 11, year: 2008, title: "H.S.L.C. – 2008", instruction: "Change the voice of :", era: "2006-2015",
-                questions: [
-                    { id: "2008_a", label: "(a)", type: "text", q: "He is writing a letter.", answers: ["A letter is being written by him."], rule: "Present Continuous Active (is writing) → Passive (is being written)." },
-                    { id: "2008_b", label: "(b)", type: "text", q: "The hunter killed the tiger.", answers: ["The tiger was killed by the hunter."], rule: "Simple Past Active (killed) → Passive (was killed)." }
-                ]
-            },
-            {
-                groupNo: 12, year: 2009, title: "H.S.L.C. – 2009", instruction: "Change the voice of :", era: "2006-2015",
-                questions: [
-                    { id: "2009_a", label: "(a)", type: "text", q: "The workers repaired the bridge.", answers: ["The bridge was repaired by the workers."], rule: "Simple Past Active (repaired) → Passive (was repaired)." },
-                    { id: "2009_b", label: "(b)", type: "text", q: "I have bought a few books.", answers: ["A few books have been bought by me."], rule: "Present Perfect Active (have bought) → Passive (have been bought)." }
-                ]
-            },
-            {
-                groupNo: 13, year: 2010, title: "H.S.L.C. – 2010", instruction: "Change the voice of :", era: "2006-2015",
-                questions: [
-                    { id: "2010_a", label: "(a)", type: "text", q: "We discussed the matter thoroughly.", answers: ["The matter was discussed thoroughly by us."], rule: "Simple Past Active (discussed) → Passive (was discussed)." },
-                    { id: "2010_b", label: "(b)", type: "text", q: "I delivered all the letters.", answers: ["All the letters were delivered by me."], rule: "Simple Past Active (delivered) → Passive (were delivered)." }
-                ]
-            },
-            {
-                groupNo: 14, year: 2011, title: "H.S.L.C. – 2011", instruction: "Change the voice of :", era: "2006-2015",
-                questions: [
-                    { id: "2011_a", label: "(a)", type: "text", q: "The members elected him secretary.", answers: ["He was elected secretary by the members."], rule: "Factitive verb 'elected' keeps complement 'secretary' after passive verb." },
-                    { id: "2011_b", label: "(b)", type: "text", q: "The grandmother looks after the child.", answers: ["The child is looked after by the grandmother."], rule: "Phrasal verb 'looks after' stays together as 'is looked after'." }
-                ]
-            },
-            {
-                groupNo: 15, year: 2012, title: "H.S.L.C. – 2012", instruction: "Change the voice of :", era: "2006-2015",
-                questions: [
-                    { id: "2012_a", label: "(a)", type: "text", q: "Children like sweets.", answers: ["Sweets are liked by children."], rule: "Simple Present Active (like) → Passive (are liked)." },
-                    { id: "2012_b", label: "(b)", type: "text", q: "By whom can this be done?", answers: ["Who can do this?"], rule: "Interrogative 'By whom + modal + sub + be + V3?' → 'Who + modal + sub + V1 + obj?'." }
-                ]
-            },
-            {
-                groupNo: 16, year: 2014, title: "H.S.L.C. – 2014", instruction: "Change the voice of :", era: "2006-2015",
-                questions: [
-                    { id: "2014_a", label: "(a)", type: "text", q: "Accidents are caused by carelessness.", answers: ["Carelessness causes accidents."], rule: "Simple Present Passive (are caused) → Active (causes)." },
-                    { id: "2014_b", label: "(b)", type: "text", q: "Who did this work?", answers: ["By whom was this work done?"], rule: "Interrogative 'Who + V2 + obj?' → 'By whom + was/were + obj + V3?'." }
-                ]
-            },
-            {
-                groupNo: 17, year: 2015, title: "H.S.L.C. – 2015", instruction: "Change the voice of :", era: "2006-2015",
-                questions: [
-                    { id: "2015_a", label: "(a)", type: "text", q: "We were surprised at his conduct.", answers: ["His conduct surprised us."], rule: "Simple Past Passive ('at' preposition) → Active ('His conduct' as subject + surprised)." },
-                    { id: "2015_b", label: "(b)", type: "text", q: "Why did your father refuse such an honourable job?", answers: ["Why was such an honourable job refused by your father?"], rule: "Wh-interrogative in Simple Past → 'Why + was + subject + V3 + by + agent?'." }
-                ]
-            },
-            {
-                groupNo: 18, year: 2016, title: "H.S.L.C. – 2016", instruction: "Change the voice of :", era: "2016-2026",
-                questions: [
-                    { id: "2016_a", label: "(a)", type: "text", q: "The students elected him secretary.", answers: ["He was elected secretary by the students."], rule: "Simple Past Active → Passive ('He was elected secretary by the students.')." },
-                    { id: "2016_b", label: "(b)", type: "text", q: "The stage was decorated by the students.", answers: ["The students decorated the stage."], rule: "Simple Past Passive → Active." }
-                ]
-            },
-            {
-                groupNo: 19, year: 2017, title: "H.S.L.C. – 2017", instruction: "Change the voice of :", era: "2016-2026",
-                questions: [
-                    { id: "2017_a", label: "(a)", type: "text", q: "People speak English all over the world.", answers: ["English is spoken all over the world.", "English is spoken all over the world by people."], rule: "Simple Present Active → Passive." },
-                    { id: "2017_b", label: "(b)", type: "text", q: "America was discovered by Columbus.", answers: ["Columbus discovered America."], rule: "Simple Past Passive (was discovered) → Active (discovered)." }
-                ]
-            },
-            {
-                groupNo: 20, year: 2018, title: "H.S.L.C. – 2018", instruction: "Change the voice of :", era: "2016-2026",
-                questions: [
-                    { id: "2018_a", label: "(a)", type: "text", q: "The letters have been posted.", answers: ["Someone has posted the letters.", "They have posted the letters."], rule: "Present Perfect Passive without agent → Supply subject ('Someone' or 'They') + has/have + V3." },
-                    { id: "2018_b", label: "(b)", type: "text", q: "He did the work alone.", answers: ["The work was done alone by him.", "The work was done by him alone."], rule: "Simple Past Active (did) → Passive (was done)." }
-                ]
-            },
-            {
-                groupNo: 21, year: 2019, title: "H.S.L.C. – 2019", instruction: "Change the voice of :", era: "2016-2026",
-                questions: [
-                    { id: "2019_a", label: "(a)", type: "text", q: "I have lost my English textbook.", answers: ["My English textbook has been lost by me."], rule: "Present Perfect Active (have lost) → Passive (has been lost)." },
-                    { id: "2019_b", label: "(b)", type: "text", q: "He was punished for his misconduct.", answers: ["The teacher punished him for his misconduct.", "They punished him for his misconduct.", "Someone punished him for his misconduct."], rule: "Simple Past Passive without agent → Add subject ('The teacher' / 'They' / 'Someone') + punished." }
-                ]
-            },
-            {
-                groupNo: 22, year: 2020, title: "H.S.L.C. – 2020", instruction: "Change the voice of :", era: "2016-2026",
-                questions: [
-                    { id: "2020_a", label: "(a)", type: "text", q: "I do not know his brother.", answers: ["His brother is not known to me."], rule: "'known to' is used in passive voice instead of 'known by'." },
-                    { id: "2020_b", label: "(b)", type: "text", q: "English is spoken by many people all over the world.", answers: ["Many people speak English all over the world."], rule: "Simple Present Passive (is spoken) → Active (speak)." }
-                ]
-            },
-            {
-                groupNo: 23, year: 2022, title: "H.S.L.C. – 2022", instruction: "Change the voice of :", era: "2016-2026",
-                questions: [
-                    { id: "2022_a", label: "(a)", type: "text", q: "Shakespeare wrote the play, Hamlet.", answers: ["The play, Hamlet, was written by Shakespeare.", "The play, Hamlet was written by Shakespeare."], rule: "Simple Past Active (wrote) → Passive (was written)." },
-                    { id: "2022_b", label: "(b)", type: "text", q: "My pen has been stolen.", answers: ["Someone has stolen my pen."], rule: "Present Perfect Passive without agent → Add 'Someone has stolen my pen.'." }
-                ]
-            },
-            {
-                groupNo: 24, year: 2023, title: "H.S.L.C. – 2023", instruction: "Change the voice as directed :", era: "2016-2026",
-                questions: [
-                    { id: "2023_a", label: "(a)", type: "text", q: "Whom did you call? (Change into Passive)", answers: ["Who was called by you?"], rule: "'Whom' in active interrogative changes to 'Who' in passive." },
-                    { id: "2023_b", label: "(b)", type: "text", q: "The glass was not broken by the boy. (Change into Active)", answers: ["The boy did not break the glass."], rule: "Simple Past negative passive (was not broken) → Active (did not break)." }
-                ]
-            },
-            {
-                groupNo: 25, year: 2023, title: "H.S.L.C. – 2023 (MCQ)", instruction: "\"He was writing a letter.\" Choose the correct passive voice form for the given sentence.", era: "2016-2026", isMcq: true,
-                questions: [
-                    { id: "2023_mcq", label: "MCQ", type: "mcq", q: "\"He was writing a letter.\" Choose the correct passive voice form for the given sentence.", options: ["(a) A letter was being written by him.", "(b) A letter was wrote by him.", "(c) He wrote a letter.", "(d) He was being writing a letter."], correctOption: "(a) A letter was being written by him.", answers: ["A letter was being written by him."], rule: "Past Continuous Active (was writing) → Passive (was being written)." }
-                ]
-            },
-            {
-                groupNo: 26, year: 2024, title: "H.S.L.C. – 2024 (MCQ)", instruction: "\"Let the door be closed.\" Choose the correct active voice form for the given sentence.", era: "2016-2026", isMcq: true,
-                questions: [
-                    { id: "2024_mcq", label: "MCQ", type: "mcq", q: "\"Let the door be closed.\" Choose the correct active voice form for the given sentence.", options: ["(a) You closed the door.", "(b) Closed the door.", "(c) Door closed please.", "(d) Close the door."], correctOption: "(d) Close the door.", answers: ["Close the door."], rule: "Imperative Passive ('Let + object + be + V3') → Active imperative verb ('Close the door.')." }
-                ]
-            },
-            {
-                groupNo: 27, year: 2025, title: "H.S.L.C. – 2025 (MCQ)", instruction: "Choose the option that correctly changes the voice of the given sentence: I cooked all the dessert items served yesterday.", era: "2016-2026", isMcq: true,
-                questions: [
-                    { id: "2025_mcq", label: "MCQ", type: "mcq", q: "I cooked all the dessert items served yesterday.", options: ["(a) All the dessert items served yesterday were cooked by me.", "(b) All the dessert items served yesterday were my cooking.", "(c) All the dessert items are cooked by me which were served yesterday.", "(d) All the dessert items cooked by me was served yesterday."], correctOption: "(a) All the dessert items served yesterday were cooked by me.", answers: ["All the dessert items served yesterday were cooked by me."], rule: "Main clause 'I cooked...' (Simple Past) becomes '...were cooked by me' while keeping modifier 'served yesterday'." }
-                ]
-            },
-            {
-                groupNo: 28, year: 2026, title: "H.S.L.C. – 2026", instruction: "Turn the sentence into passive voice.", era: "2016-2026",
-                questions: [
-                    { id: "2026_1", label: "Q.", type: "text", q: "Very few people enjoy Harold Pinter's black comedy.", answers: ["Harold Pinter's black comedy is enjoyed by very few people."], rule: "Simple Present Active (enjoy) → Passive (is enjoyed) matching singular subject 'Harold Pinter's black comedy'." }
-                ]
-            }
-        ];
-
-        let currentMode = 'practice';
-        let currentFilter = 'all';
-        let userState = {};
-
-        function normalizeText(str) {
-            return (str || "")
-                .toLowerCase()
-                .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?"']/g, "")
-                .replace(/\s+/g, " ")
-                .trim();
+          `;
+        } else {
+          bodyHtml = `
+            <input id="inp_${item.id}" class="ans-input" type="text" placeholder="Type transformed sentence..." value="${esc(p.val || "")}" />
+            <div class="btn-row">
+              <button class="btn-primary check-btn" data-id="${item.id}" type="button">Check Answer</button>
+              <button class="btn-secondary show-btn" data-id="${item.id}" type="button">Show Answer</button>
+            </div>
+          `;
         }
 
-        function showToast(msg, type = "success") {
-            const box = document.getElementById("toastBox");
-            const icon = document.getElementById("toastIcon");
-            const text = document.getElementById("toastMsg");
-            text.textContent = msg;
-            icon.className = type === "success"
-                ? "fa-solid fa-circle-check text-emerald-400"
-                : "fa-solid fa-circle-info text-amber-400";
-            box.classList.remove("hidden");
-            clearTimeout(window.toastTimer);
-            window.toastTimer = setTimeout(() => {
-                box.classList.add("hidden");
-            }, 2600);
+        const msgClass = p.done ? (p.ok ? "msg show ok" : "msg show err") : "msg";
+        const msgText = p.done ? (p.ok ? "Correct!" : "Expected: " + ansText) : "";
+
+        return `
+          <article class="q-card">
+            <div class="q-top">
+              <span class="q-num">#${idx + 1}</span>
+              <span class="q-badge">${item.type === "mcq" ? "MCQ" : "Voice Change"}</span>
+            </div>
+            <div class="q-year">${esc(item.label)}</div>
+            <p class="q-text">${esc(item.q)}</p>
+            ${bodyHtml}
+            <div id="msg_${item.id}" class="${msgClass}">${esc(msgText)}</div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("practiceBtn").addEventListener("click", () => {
+      mode = "practice";
+      document.getElementById("practiceBtn").className = "btn-white btn-active";
+      document.getElementById("revisionBtn").className = "btn-outline";
+      render();
+    });
+
+    document.getElementById("revisionBtn").addEventListener("click", () => {
+      mode = "revision";
+      document.getElementById("revisionBtn").className = "btn-white btn-active";
+      document.getElementById("practiceBtn").className = "btn-outline";
+      render();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      progress = {};
+      save();
+      render();
+    });
+
+    document.getElementById("filterChips").addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      range = chip.dataset.range;
+      document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+      chip.classList.add("active");
+      render();
+    });
+
+    document.getElementById("searchBox").addEventListener("input", (e) => {
+      query = e.target.value;
+      render();
+    });
+
+    document.getElementById("listArea").addEventListener("click", (e) => {
+      const check = e.target.closest(".check-btn");
+      if (check) {
+        const id = Number(check.dataset.id);
+        const item = QUESTIONS.find((x) => x.id === id);
+        if (!item) return;
+
+        let val = "";
+        if (item.type === "mcq") {
+          const checked = document.querySelector(`input[name="q_${id}"]:checked`);
+          val = checked ? checked.value : "";
+        } else {
+          const inp = document.getElementById("inp_" + id);
+          val = inp ? inp.value : "";
         }
 
-        function updateStats() {
-            let total = 0, attempted = 0, correct = 0;
-            pyqData.forEach(grp => {
-                grp.questions.forEach(q => {
-                    total++;
-                    const st = userState[q.id];
-                    if (st && st.checked) {
-                        attempted++;
-                        if (st.isCorrect) correct++;
-                    }
-                });
-            });
-            const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
-            document.getElementById("statTotal").textContent = total;
-            document.getElementById("statAttempted").textContent = attempted;
-            document.getElementById("statCorrect").textContent = correct;
-            document.getElementById("statAccuracy").textContent = accuracy + "%";
-        }
-
-        function setMode(mode) {
-            currentMode = mode;
-            const btnP = document.getElementById("btnPracticeMode");
-            const btnR = document.getElementById("btnRevisionMode");
-            if (mode === 'practice') {
-                btnP.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-indigo-800 shadow-sm cursor-pointer";
-                btnR.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-indigo-100 hover:text-white cursor-pointer";
-                showToast("Practice Mode active");
-            } else {
-                btnR.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-indigo-800 shadow-sm cursor-pointer";
-                btnP.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-indigo-100 hover:text-white cursor-pointer";
-                showToast("Revision Mode active — all answers shown");
-            }
-            renderQuestions();
-        }
-
-        function setFilter(filter) {
-            currentFilter = filter;
-            document.querySelectorAll(".filter-btn").forEach(btn => {
-                const isActive = btn.dataset.filter === filter;
-                if (filter === 'mcq') {
-                    btn.className = isActive
-                        ? "filter-btn active px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 text-white transition cursor-pointer"
-                        : "filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-100 text-amber-800 hover:bg-amber-200 transition cursor-pointer";
-                } else {
-                    btn.className = isActive
-                        ? "filter-btn active px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition cursor-pointer"
-                        : "filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer";
-                }
-            });
-            renderQuestions();
-        }
-
-        function checkTextAnswer(qId) {
-            const input = document.getElementById("input_" + qId);
-            if (!input) return;
-            const rawVal = input.value.trim();
-            if (!rawVal) {
-                showToast("Pehle apna answer likhein", "info");
-                return;
-            }
-            let targetQ = null;
-            pyqData.forEach(g => g.questions.forEach(q => { if (q.id === qId) targetQ = q; }));
-            if (!targetQ) return;
-
-            const normUser = normalizeText(rawVal);
-            const isCorrect = targetQ.answers.some(ans => normalizeText(ans) === normUser);
-
-            userState[qId] = {
-                value: rawVal,
-                checked: true,
-                isCorrect: isCorrect,
-                revealed: false
-            };
-            updateStats();
-            renderQuestions();
-        }
-
-        function selectMcqOption(qId, optionText) {
-            let targetQ = null;
-            pyqData.forEach(g => g.questions.forEach(q => { if (q.id === qId) targetQ = q; }));
-            if (!targetQ) return;
-
-            const isCorrect = optionText === targetQ.correctOption;
-            userState[qId] = {
-                selectedOption: optionText,
-                checked: true,
-                isCorrect: isCorrect,
-                revealed: false
-            };
-            updateStats();
-            renderQuestions();
-        }
-
-        function revealAnswer(qId) {
-            const prev = userState[qId] || {};
-            userState[qId] = {
-                ...prev,
-                revealed: true
-            };
-            renderQuestions();
-        }
-
-        function resetProgress() {
-            userState = {};
-            updateStats();
-            renderQuestions();
-            showToast("Score reset ho gaya");
-        }
-
-        function toggleServerModal(show) {
-            const modal = document.getElementById("serverModal");
-            if (show) modal.classList.remove("hidden");
-            else modal.classList.add("hidden");
-        }
-
-        function downloadStandaloneHTML() {
-            const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-            const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = "index.html";
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            showToast("index.html download ho rahi hai");
-        }
-
-        function escapeHtml(str) {
-            return String(str)
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;");
-        }
-
-        function renderQuestions() {
-            const query = normalizeText(document.getElementById("searchInput").value);
-            const listEl = document.getElementById("questionsList");
-            const emptyEl = document.getElementById("emptyState");
-
-            const filteredGroups = pyqData.map(group => {
-                if (currentFilter === '1998-2005' && group.era !== '1998-2005') return null;
-                if (currentFilter === '2006-2015' && group.era !== '2006-2015') return null;
-                if (currentFilter === '2016-2026' && group.era !== '2016-2026') return null;
-                if (currentFilter === 'mcq' && !group.isMcq) return null;
-
-                const matchingQuestions = group.questions.filter(q => {
-                    if (!query) return true;
-                    const hay = normalizeText(group.title + " " + q.q + " " + q.answers.join(" "));
-                    return hay.includes(query);
-                });
-
-                if (matchingQuestions.length === 0) return null;
-                return { ...group, questions: matchingQuestions };
-            }).filter(Boolean);
-
-            if (filteredGroups.length === 0) {
-                listEl.innerHTML = "";
-                emptyEl.classList.remove("hidden");
-                return;
-            }
-            emptyEl.classList.add("hidden");
-
-            listEl.innerHTML = filteredGroups.map(group => {
-                const questionsHtml = group.questions.map(q => {
-                    const st = userState[q.id] || {};
-                    const showAnsBox = currentMode === 'revision' || st.checked || st.revealed;
-
-                    let interactionHtml = "";
-                    if (q.type === 'mcq') {
-                        interactionHtml = `
-                            <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                ${q.options.map(opt => {
-                                    let btnStyle = "bg-slate-50 hover:bg-indigo-50 border-slate-200 text-slate-700";
-                                    if (st.checked) {
-                                        if (opt === q.correctOption) {
-                                            btnStyle = "bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold";
-                                        } else if (opt === st.selectedOption) {
-                                            btnStyle = "bg-rose-50 border-rose-500 text-rose-900";
-                                        }
-                                    } else if (currentMode === 'revision' && opt === q.correctOption) {
-                                        btnStyle = "bg-emerald-50 border-emerald-400 text-emerald-900 font-semibold";
-                                    }
-                                    return `
-                                        <button type="button" onclick="selectMcqOption('${q.id}', '${opt.replace(/'/g, "\\'")}')" class="text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition cursor-pointer ${btnStyle}">
-                                            ${escapeHtml(opt)}
-                                        </button>
-                                    `;
-                                }).join("")}
-                            </div>
-                        `;
-                    } else {
-                        const inputVal = st.value ? escapeHtml(st.value) : "";
-                        let statusBadge = "";
-                        if (st.checked) {
-                            statusBadge = st.isCorrect
-                                ? `<span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full"><i class="fa-solid fa-check"></i> Correct</span>`
-                                : `<span class="inline-flex items-center gap-1 text-xs font-bold text-rose-700 bg-rose-100 px-2.5 py-1 rounded-full"><i class="fa-solid fa-xmark"></i> Check Answer</span>`;
-                        }
-                        interactionHtml = `
-                            <div class="mt-3 flex flex-col sm:flex-row gap-2">
-                                <input id="input_${q.id}" type="text" value="${inputVal}" placeholder="Apna voice-changed sentence yahan likhein..." class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white">
-                                <div class="flex items-center gap-2">
-                                    <button type="button" onclick="checkTextAnswer('${q.id}')" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
-                                        Check
-                                    </button>
-                                    <button type="button" onclick="revealAnswer('${q.id}')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
-                                        Answer
-                                    </button>
-                                    ${statusBadge}
-                                </div>
-                            </div>
-                        `;
-                    }
-
-                    const answerPanelHtml = showAnsBox ? `
-                        <div class="mt-3 p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200 text-xs sm:text-sm fade-in">
-                            <p class="font-bold text-emerald-900">
-                                <i class="fa-solid fa-circle-check text-emerald-600 mr-1.5"></i>Answer:
-                                <span class="font-semibold text-slate-900">${escapeHtml(q.answers[0])}</span>
-                            </p>
-                            ${q.answers.length > 1 ? `<p class="text-xs text-slate-600 mt-1"><strong>Also accepted:</strong> ${escapeHtml(q.answers.slice(1).join(" | "))}</p>` : ""}
-                            <p class="text-xs text-slate-700 mt-1.5"><strong>Grammar Rule:</strong> ${escapeHtml(q.rule)}</p>
-                        </div>
-                    ` : "";
-
-                    return `
-                        <div class="p-4 rounded-xl bg-slate-50/70 border border-slate-200/80">
-                            <div class="flex items-start gap-2.5">
-                                <span class="font-bold text-indigo-700 text-sm shrink-0 mt-0.5">${escapeHtml(q.label)}</span>
-                                <p class="text-sm sm:text-base font-medium text-slate-800">${escapeHtml(q.q)}</p>
-                            </div>
-                            ${interactionHtml}
-                            ${answerPanelHtml}
-                        </div>
-                    `;
-                }).join("");
-
-                return `
-                    <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
-                            <div>
-                                <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">#${group.groupNo}</span>
-                                <h2 class="text-base sm:text-lg font-bold text-slate-800 inline ml-1.5">${escapeHtml(group.title)}</h2>
-                            </div>
-                            <span class="text-xs font-medium text-slate-500">${escapeHtml(group.instruction)}</span>
-                        </div>
-                        <div class="p-4 sm:p-5 space-y-4">
-                            ${questionsHtml}
-                        </div>
-                    </article>
-                `;
-            }).join("");
-        }
-
+        const ok = item.ans.some((a) => norm(a) === norm(val));
+        progress[id] = { done: true, ok, val };
+        save();
         updateStats();
-        renderQuestions();
-    </script>
+
+        const msg = document.getElementById("msg_" + id);
+        msg.className = "msg show " + (ok ? "ok" : "err");
+        msg.textContent = ok ? "Correct!" : "Expected: " + item.ans[0];
+        return;
+      }
+
+      const show = e.target.closest(".show-btn");
+      if (show) {
+        const id = Number(show.dataset.id);
+        const item = QUESTIONS.find((x) => x.id === id);
+        if (!item) return;
+        const msg = document.getElementById("msg_" + id);
+        msg.className = "msg show info";
+        msg.textContent = "Answer: " + item.ans[0];
+      }
+    });
+
+    render();
+  </script>
 </body>
 </html>
