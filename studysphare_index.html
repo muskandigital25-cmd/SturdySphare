@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudySphare — SEBA Class 10 Learning Hub</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --soft: #f1f5f9; --text: #0f172a; --muted: #475569;
+      --border: #e2e8f0; --primary: #4338ca; --primary-dark: #1e1b4b; --primary-mid: #312e81;
+      --primary-light: #eef2ff; --accent: #f59e0b; --accent-bright: #fbbf24;
+      --accent-light: #fef3c7; --accent-text: #92400e; --ok-bg: #dcfce7; --ok-text: #166534;
+      --err-bg: #fee2e2; --err-text: #991b1b;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 0 0 88px; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    .app-header { position: sticky; top: 0; z-index: 30; background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 4px 14px rgba(30,27,75,0.18); }
+    .hdr-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .logo-box { width: 40px; height: 40px; border-radius: 12px; background: rgba(255,255,255,0.14); border: 1px solid rgba(251,191,36,0.55); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .brand-name { font-size: 18px; font-weight: 800; line-height: 1.1; }
+    .brand-name span { color: var(--accent-bright); }
+    .brand-sub { font-size: 11px; color: #e0e7ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hdr-actions { display: flex; align-items: center; gap: 8px; }
+    .menu-btn { background: var(--accent-bright); color: #0f172a; border: 0; border-radius: 10px; width: 38px; height: 38px; font-size: 18px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .badge-btn { background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.25); border-radius: 10px; width: 38px; height: 38px; font-size: 16px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .drawer-panel { display: none; background: var(--card); border-bottom: 1px solid var(--border); padding: 12px 16px; }
+    .drawer-panel.open { display: block; }
+    .drawer-grid { max-width: 900px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 8px; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 14px; }
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+    .hero-card { background: linear-gradient(135deg, var(--primary-dark), var(--primary) 65%, #4f46e5); color: #fff; border-radius: 18px; padding: 20px; border-bottom: 4px solid var(--accent); margin-bottom: 16px; }
+    .hero-pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.16); color: #fde68a; margin-bottom: 8px; }
+    .hero-card h1 { margin: 0 0 8px; font-size: clamp(22px, 5vw, 28px); line-height: 1.2; }
+    .hero-card p { margin: 0 0 14px; font-size: 14px; color: #e0e7ff; }
+    .hero-cta { background: var(--accent-bright); color: #0f172a; border: 0; border-radius: 12px; padding: 11px 16px; font-weight: 800; font-size: 14px; cursor: pointer; }
+    .hero-foot { margin-top: 12px; font-size: 12px; color: #c7d2fe; }
+    .sec-head { display: flex; align-items: center; justify-content: space-between; margin: 14px 0 10px; }
+    .sec-head h2 { margin: 0; font-size: 17px; }
+    .link-btn { background: none; border: 0; color: var(--primary); font-weight: 700; font-size: 13px; padding: 4px 6px; cursor: pointer; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .feature-card { background: var(--card); border: 1px solid var(--border); border-top: 4px solid var(--primary); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+    .feature-card.amber-top { border-top-color: var(--accent); }
+    .feature-icon { font-size: 20px; }
+    .feature-title { margin: 4px 0 2px; font-size: 15px; font-weight: 800; }
+    .feature-desc { margin: 0; font-size: 12.5px; color: var(--muted); }
+    .mini-pill { display: inline-block; margin-top: 6px; font-size: 11.5px; font-weight: 700; background: var(--accent-light); color: var(--accent-text); padding: 4px 9px; border-radius: 8px; width: fit-content; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+    .card h2, .card h3 { margin: 0 0 8px; color: var(--primary-mid); }
+    .muted { color: var(--muted); font-size: 14px; }
+    button { font: inherit; font-size: 13.5px; font-weight: 600; padding: 9px 13px; border-radius: 10px; border: 1px solid transparent; cursor: pointer; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: var(--soft); color: var(--text); border-color: var(--border); }
+    .btn-amber { background: var(--accent-bright); color: #0f172a; font-weight: 800; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+    @media (min-width: 640px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+    .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+    .stat-box.highlight { border-color: #fcd34d; background: #fffbeb; }
+    .stat-title { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .stat-num { font-size: 24px; font-weight: 800; margin-top: 4px; color: var(--primary-mid); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .chip { background: var(--soft); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 7px 12px; font-size: 13px; }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .search-box, .ans-input, .url-input, .select-box { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font: inherit; font-size: 14px; background: #fff; }
+    .ans-input, .url-input { margin-bottom: 10px; }
+    .q-list { display: flex; flex-direction: column; gap: 12px; }
+    .q-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .q-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .q-num { font-weight: 800; color: var(--primary); font-size: 14px; }
+    .q-badge { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--primary-light); color: var(--primary-mid); }
+    .q-badge.mcq-badge { background: var(--accent-light); color: var(--accent-text); }
+    .q-year { font-size: 14px; font-weight: 700; color: var(--muted); }
+    .q-text { margin: 6px 0 12px; font-size: 16px; font-weight: 600; }
+    .opts { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+    .opt { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--soft); font-size: 14px; cursor: pointer; }
+    .opt.selected { border-color: var(--primary); background: var(--primary-light); font-weight: 600; }
+    .opt.correct-opt { border-color: #16a34a; background: var(--ok-bg); color: var(--ok-text); font-weight: 700; }
+    .opt.wrong-opt { border-color: #dc2626; background: var(--err-bg); color: var(--err-text); font-weight: 700; }
+    .msg { margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 14px; display: none; }
+    .msg.show { display: block; }
+    .msg.ok { background: var(--ok-bg); color: var(--ok-text); }
+    .msg.err { background: var(--err-bg); color: var(--err-text); }
+    .msg.info { background: var(--primary-light); color: var(--primary-mid); }
+    .exp-box { margin-top: 10px; padding: 11px 13px; border-radius: 10px; background: #fffbeb; border: 1px solid #fcd34d; color: #78350f; font-size: 13.5px; }
+    .rev-ans { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--ok-bg); color: var(--ok-text); font-size: 14px; }
+    .timer-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background: var(--primary-dark); color: #fff; padding: 12px 14px; border-radius: 14px; margin-bottom: 14px; }
+    .timer-pill { background: var(--accent-bright); color: #0f172a; font-weight: 800; padding: 6px 12px; border-radius: 999px; font-size: 14px; }
+    .q-palette { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .pal-btn { width: 34px; height: 34px; padding: 0; border-radius: 8px; font-size: 12.5px; font-weight: 700; background: var(--soft); color: var(--text); border: 1px solid var(--border); }
+    .pal-btn.answered { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .pal-btn.current { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .pdf-frame { width: 100%; height: 520px; border: 0; display: block; }
+    .history-row { border: 1px solid var(--border); background: var(--soft); border-radius: 12px; padding: 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; background: var(--card); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 2px; }
+    .bnav-btn { background: none; border: 0; border-radius: 10px; padding: 6px 2px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10.5px; font-weight: 700; color: var(--muted); cursor: pointer; }
+    .bnav-btn.active { color: var(--primary); background: var(--primary-light); }
+    .bnav-ico { font-size: 16px; line-height: 1.1; }
+    .footer { margin-top: 24px; text-align: center; font-size: 13px; color: var(--muted); padding: 10px; }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="hdr-brand">
+      <div class="logo-box" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="10" stroke="#fbbf24" stroke-width="2.2" />
+          <ellipse cx="16" cy="16" rx="14" ry="5.5" transform="rotate(-24 16 16)" stroke="#c7d2fe" stroke-width="1.6" />
+          <path d="M11 13.5C13.2 12.6 15 12.8 16 13.8C17 12.8 18.8 12.6 21 13.5V19.5C18.8 18.6 17 18.8 16 19.8C15 18.8 13.2 18.6 11 19.5V13.5Z" fill="#ffffff" />
+        </svg>
+      </div>
+      <div style="min-width:0;">
+        <div class="brand-name">Study<span>Sphare</span></div>
+        <div id="hdrUserSub" class="brand-sub">SEBA Class X • Online Backend</div>
+      </div>
+    </div>
+    <div class="hdr-actions">
+      <button id="quickAccountBtn" class="badge-btn" type="button" title="Student Account">👤</button>
+      <button id="menuToggleBtn" class="menu-btn" type="button" aria-label="Toggle Menu">☰</button>
+    </div>
+  </header>
+
+  <div id="menuDrawer" class="drawer-panel">
+    <div class="drawer-grid">
+      <button class="btn-secondary" data-jump="home" type="button">Home</button>
+      <button class="btn-secondary" data-jump="account" type="button">Login / Register</button>
+      <button class="btn-secondary" data-jump="pyq" type="button">Voice PYQs (52)</button>
+      <button class="btn-secondary" data-jump="exam" type="button">MCQ Exam</button>
+      <button class="btn-secondary" data-jump="notes" type="button">Notes &amp; PDFs</button>
+      <button class="btn-secondary" data-jump="dashboard" type="button">Dashboard</button>
+      <button class="btn-secondary" data-jump="admin" type="button">Admin Dashboard</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section id="view-home" class="view-section active">
+      <div class="hero-card">
+        <span class="hero-pill">PHASE 4 • ONLINE BACKEND &amp; DATABASE</span>
+        <h1>StudySphare Learning Hub</h1>
+        <p>Online student account, database test history, timed MCQ exams, Voice PYQs, and admin panel.</p>
+        <div class="btn-row">
+          <button class="hero-cta" data-jump="account" type="button">👤 Student Login / Register</button>
+          <button class="btn-secondary" data-jump="exam" type="button">📝 Start MCQ Exam</button>
+        </div>
+        <div id="heroBackendStatus" class="hero-foot">Checking backend connection...</div>
+      </div>
+
+      <div class="sec-head">
+        <h2>Core Modules</h2>
+        <button class="link-btn" data-jump="admin" type="button">Admin Panel →</button>
+      </div>
+
+      <div class="grid-2">
+        <article class="feature-card amber-top">
+          <div><div class="feature-icon">🔐</div><h3 class="feature-title">Student Auth</h3><p class="feature-desc">Register &amp; login with backend database</p></div>
+          <button class="mini-pill" data-jump="account" type="button" style="border:0;cursor:pointer;">Login / Sign Up</button>
+        </article>
+        <article class="feature-card">
+          <div><div class="feature-icon">📝</div><h3 class="feature-title">MCQ Exam Engine</h3><p class="feature-desc">Timer, auto-score &amp; answer explanations</p></div>
+          <button class="btn-secondary" data-jump="exam" type="button" style="padding:7px 10px;font-size:12px;">Take Exam</button>
+        </article>
+        <article class="feature-card">
+          <div><div class="feature-icon">📊</div><h3 class="feature-title">Online Dashboard</h3><p class="feature-desc">Database test history &amp; accuracy %</p></div>
+          <button class="btn-secondary" data-jump="dashboard" type="button" style="padding:7px 10px;font-size:12px;">View History</button>
+        </article>
+        <article class="feature-card amber-top">
+          <div><div class="feature-icon">🛠️</div><h3 class="feature-title">Admin Dashboard</h3><p class="feature-desc">Students, attempts &amp; subject PDFs</p></div>
+          <button class="btn-secondary" data-jump="admin" type="button" style="padding:7px 10px;font-size:12px;">Open Admin</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="view-account" class="view-section">
+      <div class="card">
+        <span class="mini-pill" style="margin-top:0;margin-bottom:8px;">Backend Server URL</span>
+        <label class="stat-title" for="apiBaseInput" style="display:block;margin-bottom:6px;">API Base URL (e.g. http://127.0.0.1:5000)</label>
+        <div class="btn-row">
+          <input id="apiBaseInput" class="url-input" style="margin:0;flex:1;min-width:200px;" type="text" placeholder="http://127.0.0.1:5000" />
+          <button id="saveApiUrlBtn" class="btn-secondary" type="button">Save URL</button>
+          <button id="checkApiBtn" class="btn-primary" type="button">Test API</button>
+        </div>
+        <div id="apiStatusMsg" class="msg"></div>
+      </div>
+
+      <div id="loggedInBanner" class="card" style="display:none;border-color:#86efac;background:#f0fdf4;">
+        <h3 id="activeStudentName" style="margin:0 0 4px;">Logged In</h3>
+        <p id="activeStudentEmail" class="muted" style="margin:0 0 10px;"></p>
+        <div class="btn-row">
+          <button class="btn-primary" data-jump="exam" type="button">Go to Exam</button>
+          <button class="btn-secondary" data-jump="dashboard" type="button">View Test History</button>
+          <button id="logoutStudentBtn" class="btn-secondary" type="button">Logout</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="btn-row" style="margin-bottom:12px;">
+          <button id="showLoginTabBtn" class="btn-primary" type="button">Student Login</button>
+          <button id="showRegisterTabBtn" class="btn-secondary" type="button">New Student Register</button>
+        </div>
+        <div id="loginFormBox">
+          <h3>Student Login</h3>
+          <input id="loginEmailInput" class="url-input" type="email" placeholder="Student email..." />
+          <input id="loginPassInput" class="url-input" type="password" placeholder="Password..." />
+          <button id="loginSubmitBtn" class="btn-amber" type="button" style="width:100%;padding:11px;">Login Online</button>
+        </div>
+        <div id="registerFormBox" style="display:none;">
+          <h3>Student Registration</h3>
+          <input id="regNameInput" class="url-input" type="text" placeholder="Full name..." />
+          <input id="regEmailInput" class="url-input" type="email" placeholder="Email address..." />
+          <input id="regClassInput" class="url-input" type="text" value="Class 10" placeholder="Class (e.g. Class 10)..." />
+          <input id="regPassInput" class="url-input" type="password" placeholder="Create password (min 4 chars)..." />
+          <button id="registerSubmitBtn" class="btn-primary" type="button" style="width:100%;padding:11px;">Create Account Online</button>
+        </div>
+        <div id="authMsg" class="msg"></div>
+      </div>
+    </section>
+
+    <section id="view-pyq" class="view-section">
+      <div class="card">
+        <div class="btn-row" style="justify-content:space-between;align-items:center;">
+          <div>
+            <span class="mini-pill" style="margin-top:0;margin-bottom:6px;">SEBA Class 10 • English Grammar</span>
+            <h2 style="margin:0;">HSLC Voice Change PYQ (1998–2026)</h2>
+          </div>
+          <div class="btn-row">
+            <button id="practiceBtn" class="btn-primary" type="button">Practice Mode</button>
+            <button id="revisionBtn" class="btn-secondary" type="button">Revision (All Ans)</button>
+            <button id="resetBtn" class="btn-secondary" type="button">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="stats">
+        <div class="stat-box"><div class="stat-title">Total Questions</div><div id="totalCount" class="stat-num">0</div></div>
+        <div class="stat-box"><div class="stat-title">Attempted</div><div id="attemptedCount" class="stat-num">0</div></div>
+        <div class="stat-box"><div class="stat-title">Correct</div><div id="correctCount" class="stat-num">0</div></div>
+        <div class="stat-box highlight"><div class="stat-title">Accuracy</div><div id="accuracyVal" class="stat-num">0%</div></div>
+      </section>
+
+      <section class="card">
+        <div id="filterChips" class="chips">
+          <button class="chip active" data-range="all" type="button">All (1998–2026)</button>
+          <button class="chip" data-range="1998-2005" type="button">1998 – 2005</button>
+          <button class="chip" data-range="2006-2015" type="button">2006 – 2015</button>
+          <button class="chip" data-range="2016-2026" type="button">2016 – 2026</button>
+          <button class="chip" data-range="mcq" type="button">MCQs Only (2023–25)</button>
+        </div>
+        <input id="pyqSearchBox" class="search-box" type="search" placeholder="Search year (e.g. 2026, 2017) or sentence..." />
+      </section>
+      <main id="listArea" class="q-list"></main>
+    </section>
+
+    <section id="view-exam" class="view-section">
+      <div id="examSetupCard" class="card">
+        <span class="mini-pill" style="margin-top:0;margin-bottom:8px;">MCQ Examination Engine</span>
+        <h2>Start Timed MCQ Test</h2>
+        <p class="muted">Login recommended so your test score saves to the online database history.</p>
+        <label class="stat-title" for="examSetSelect" style="display:block;margin-bottom:6px;">Select Test Set</label>
+        <select id="examSetSelect" class="select-box" style="margin-bottom:12px;">
+          <option value="all">Full HSLC Voice Change MCQ Test (12 Questions)</option>
+          <option value="tense">Tense &amp; Be-Verb Transformation Set (6 Questions)</option>
+          <option value="special">Interrogative, Imperative &amp; Preposition Set (6 Questions)</option>
+        </select>
+        <label class="stat-title" style="display:block;margin-bottom:6px;">Select Timer Duration</label>
+        <div id="timerChoiceChips" class="chips">
+          <button class="chip active" data-mins="10" type="button">10 Minutes</button>
+          <button class="chip" data-mins="15" type="button">15 Minutes</button>
+          <button class="chip" data-mins="5" type="button">5 Minutes (Quick)</button>
+        </div>
+        <button id="startExamBtn" class="btn-amber" type="button" style="width:100%;padding:12px;">▶ Start Examination</button>
+      </div>
+
+      <div id="examActiveBox" style="display:none;">
+        <div class="timer-bar">
+          <div>
+            <div style="font-size:12px;color:#c7d2fe;">Active MCQ Exam</div>
+            <strong id="examProgressLabel">Question 1 of 12</strong>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="examTimerDisplay" class="timer-pill">10:00</span>
+            <button id="submitExamBtn" class="btn-primary" type="button" style="background:#16a34a;">Submit Test</button>
+          </div>
+        </div>
+        <div class="card">
+          <div id="examQuestionCard"></div>
+          <div class="btn-row" style="justify-content:space-between;margin-top:14px;">
+            <button id="prevExamQBtn" class="btn-secondary" type="button">← Previous</button>
+            <button id="nextExamQBtn" class="btn-primary" type="button">Next →</button>
+          </div>
+          <div id="examPalette" class="q-palette"></div>
+        </div>
+      </div>
+
+      <div id="examResultBox" style="display:none;"></div>
+    </section>
+
+    <section id="view-dashboard" class="view-section">
+      <div class="card">
+        <div class="btn-row" style="justify-content:space-between;align-items:center;">
+          <div>
+            <span class="mini-pill" style="margin-top:0;margin-bottom:6px;">Phase 4 • Online Test History</span>
+            <h2 id="dashHeading" style="margin:0;">Student Dashboard</h2>
+          </div>
+          <button id="refreshHistoryBtn" class="btn-primary" type="button">Sync History</button>
+        </div>
+        <p id="dashLoginPrompt" class="muted" style="margin:8px 0 0;">Login via Account tab to load your test history from backend database.</p>
+      </div>
+
+      <section class="stats">
+        <div class="stat-box"><div class="stat-title">Exams Taken</div><div id="dashExamsCount" class="stat-num">0</div></div>
+        <div class="stat-box"><div class="stat-title">Best Score</div><div id="dashBestScore" class="stat-num">0%</div></div>
+        <div class="stat-box"><div class="stat-title">Avg Accuracy</div><div id="dashAvgAcc" class="stat-num">0%</div></div>
+        <div class="stat-box highlight"><div class="stat-title">PYQs Checked</div><div id="dashPyqSolved" class="stat-num">0/52</div></div>
+      </section>
+
+      <div class="card">
+        <h3>Database Test History</h3>
+        <div id="examHistoryList"><p class="muted">No online test history loaded yet.</p></div>
+      </div>
+    </section>
+
+    <section id="view-notes" class="view-section">
+      <div class="card">
+        <span class="mini-pill" style="margin-top:0;margin-bottom:8px;">Notes</span>
+        <h2>Select Subject</h2>
+        <div id="notesSubjectChips" class="chips" style="margin-bottom:4px;">
+          <button class="chip active" data-sub="English" type="button">English</button>
+          <button class="chip" data-sub="General Science" type="button">General Science</button>
+          <button class="chip" data-sub="Mathematics" type="button">Mathematics</button>
+          <button class="chip" data-sub="Social Science" type="button">Social Science</button>
+        </div>
+      </div>
+      <div id="subjectPdfList" class="q-list"></div>
+      <div id="pdfReaderPanel" class="card" style="display:none;margin-top:14px;padding:0;overflow:hidden;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;background:#f8fafc;border-bottom:1px solid var(--border);">
+          <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+            <button id="closePdfReaderBtn" class="btn-secondary" type="button" style="padding:6px 10px;">←</button>
+            <strong id="readerPdfTitle" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px;">PDF Reader</strong>
+          </div>
+          <a id="readerDownloadBtn" href="#" download="notes.pdf" class="btn-primary" style="text-decoration:none;padding:7px 12px;font-size:13px;flex-shrink:0;">Download</a>
+        </div>
+        <iframe id="readerPdfFrame" class="pdf-frame" title="Notes PDF Reader"></iframe>
+      </div>
+    </section>
+
+    <section id="view-admin" class="view-section">
+      <div class="card">
+        <span class="mini-pill" style="margin-top:0;margin-bottom:8px;">Phase 4 • Admin Dashboard</span>
+        <h2>Admin Control Center</h2>
+        <p class="muted">Enter admin passcode to manage students, test attempts, and subject PDF notes in database.</p>
+        <div class="btn-row">
+          <input id="adminKeyInput" class="url-input" style="margin:0;flex:1;min-width:180px;" type="password" placeholder="Admin passcode (default: admin123)..." />
+          <button id="loadAdminBtn" class="btn-primary" type="button">Load Admin Data</button>
+        </div>
+        <div id="adminMsg" class="msg"></div>
+      </div>
+
+      <div id="adminPanelContent" style="display:none;">
+        <section class="stats">
+          <div class="stat-box"><div class="stat-title">Registered Students</div><div id="admStudentsCount" class="stat-num">0</div></div>
+          <div class="stat-box"><div class="stat-title">Total Attempts</div><div id="admAttemptsCount" class="stat-num">0</div></div>
+          <div class="stat-box"><div class="stat-title">Notes PDFs</div><div id="admNotesCount" class="stat-num">0</div></div>
+          <div class="stat-box highlight"><div class="stat-title">API Status</div><div id="admApiStatus" class="stat-num">Online</div></div>
+        </section>
+
+        <div class="card">
+          <h3>Add Subject PDF Note (Database)</h3>
+          <select id="admNoteSubject" class="select-box" style="margin-bottom:10px;">
+            <option value="English">English</option>
+            <option value="General Science">General Science</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Social Science">Social Science</option>
+          </select>
+          <input id="admNoteTitle" class="url-input" type="text" placeholder="Note PDF title..." />
+          <input id="admNoteUrl" class="url-input" type="text" placeholder="PDF URL or path (e.g. pdfs/science-ch1.pdf)..." />
+          <button id="admAddNoteBtn" class="btn-amber" type="button">Add PDF Note</button>
+          <div id="admNotesList" style="margin-top:14px;"></div>
+        </div>
+
+        <div class="card">
+          <h3>Registered Students</h3>
+          <div id="admStudentsList"><p class="muted">No students loaded.</p></div>
+        </div>
+
+        <div class="card">
+          <h3>Recent Student Test Attempts</h3>
+          <div id="admAttemptsList"><p class="muted">No attempts loaded.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer"><strong>StudySphare</strong> • SEBA Class 10 Online Learning System</footer>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Bottom Navigation">
+    <button class="bnav-btn active" data-view="home" type="button"><span class="bnav-ico">🏠</span><span>Home</span></button>
+    <button class="bnav-btn" data-view="pyq" type="button"><span class="bnav-ico">🎙️</span><span>PYQs</span></button>
+    <button class="bnav-btn" data-view="exam" type="button"><span class="bnav-ico">📝</span><span>Exam</span></button>
+    <button class="bnav-btn" data-view="notes" type="button"><span class="bnav-ico">📄</span><span>Notes</span></button>
+    <button class="bnav-btn" data-view="dashboard" type="button"><span class="bnav-ico">📊</span><span>Stats</span></button>
+  </nav>
+  <script>
+    const QUESTIONS = [
+  {
+    "id": 1,
+    "year": 1998,
+    "label": "H.S.L.C. - 1998 (i)",
+    "type": "subjective",
+    "q": "We have completed the arrangements for the fair.",
+    "ans": [
+      "the arrangements for the fair have been completed by us"
+    ]
+  },
+  {
+    "id": 2,
+    "year": 1998,
+    "label": "H.S.L.C. - 1998 (ii)",
+    "type": "subjective",
+    "q": "The patient is being examined by a doctor.",
+    "ans": [
+      "a doctor is examining the patient"
+    ]
+  },
+  {
+    "id": 3,
+    "year": 1999,
+    "label": "H.S.L.C. - 1999 (i)",
+    "type": "subjective",
+    "q": "The dog bites strangers.",
+    "ans": [
+      "strangers are bitten by the dog"
+    ]
+  },
+  {
+    "id": 4,
+    "year": 1999,
+    "label": "H.S.L.C. - 1999 (ii)",
+    "type": "subjective",
+    "q": "He was taken to hospital.",
+    "ans": [
+      "they took him to hospital",
+      "someone took him to hospital"
+    ]
+  },
+  {
+    "id": 5,
+    "year": 2000,
+    "label": "H.S.L.C. - 2000 (i)",
+    "type": "subjective",
+    "q": "You should not raise this question now.",
+    "ans": [
+      "this question should not be raised by you now"
+    ]
+  },
+  {
+    "id": 6,
+    "year": 2000,
+    "label": "H.S.L.C. - 2000 (ii)",
+    "type": "subjective",
+    "q": "The bridge was completed in a record time.",
+    "ans": [
+      "they completed the bridge in a record time",
+      "the workers completed the bridge in a record time"
+    ]
+  },
+  {
+    "id": 7,
+    "year": 2001,
+    "label": "H.S.L.C. - 2001 (i)",
+    "type": "subjective",
+    "q": "They say that he is a saint.",
+    "ans": [
+      "it is said that he is a saint",
+      "he is said to be a saint"
+    ]
+  },
+  {
+    "id": 8,
+    "year": 2001,
+    "label": "H.S.L.C. - 2001 (ii)",
+    "type": "subjective",
+    "q": "Was a tiger killed by the hunter?",
+    "ans": [
+      "did the hunter kill a tiger"
+    ]
+  },
+  {
+    "id": 9,
+    "year": 2002,
+    "label": "H.S.L.C. - 2002 (i)",
+    "type": "subjective",
+    "q": "People speak English all over the world.",
+    "ans": [
+      "english is spoken all over the world"
+    ]
+  },
+  {
+    "id": 10,
+    "year": 2002,
+    "label": "H.S.L.C. - 2002 (ii)",
+    "type": "subjective",
+    "q": "The stage was decorated by the students.",
+    "ans": [
+      "the students decorated the stage"
+    ]
+  },
+  {
+    "id": 11,
+    "year": 2003,
+    "label": "H.S.L.C. - 2003 (i)",
+    "type": "subjective",
+    "q": "A doctor is examining the patients.",
+    "ans": [
+      "the patients are being examined by a doctor"
+    ]
+  },
+  {
+    "id": 12,
+    "year": 2003,
+    "label": "H.S.L.C. - 2003 (ii)",
+    "type": "subjective",
+    "q": "The tiger was killed by the hunter.",
+    "ans": [
+      "the hunter killed the tiger"
+    ]
+  },
+  {
+    "id": 13,
+    "year": 2004,
+    "label": "H.S.L.C. - 2004 (i)",
+    "type": "subjective",
+    "q": "Some boys broke the window panes.",
+    "ans": [
+      "the window panes were broken by some boys"
+    ]
+  },
+  {
+    "id": 14,
+    "year": 2004,
+    "label": "H.S.L.C. - 2004 (ii)",
+    "type": "subjective",
+    "q": "They have completed the work.",
+    "ans": [
+      "the work has been completed by them"
+    ]
+  },
+  {
+    "id": 15,
+    "year": 2005,
+    "label": "H.S.L.C. - 2005 (a)",
+    "type": "subjective",
+    "q": "The teacher is correcting our copies.",
+    "ans": [
+      "our copies are being corrected by the teacher"
+    ]
+  },
+  {
+    "id": 16,
+    "year": 2005,
+    "label": "H.S.L.C. - 2005 (b)",
+    "type": "subjective",
+    "q": "My book has been stolen.",
+    "ans": [
+      "someone has stolen my book"
+    ]
+  },
+  {
+    "id": 17,
+    "year": 2006,
+    "label": "H.S.L.C. - 2006 (a)",
+    "type": "subjective",
+    "q": "Our teacher buys books every month.",
+    "ans": [
+      "books are bought by our teacher every month"
+    ]
+  },
+  {
+    "id": 18,
+    "year": 2006,
+    "label": "H.S.L.C. - 2006 (b)",
+    "type": "subjective",
+    "q": "I do not know his address.",
+    "ans": [
+      "his address is not known to me"
+    ]
+  },
+  {
+    "id": 19,
+    "year": 2007,
+    "label": "H.S.L.C. - 2007 (a)",
+    "type": "subjective",
+    "q": "I have posted the letters.",
+    "ans": [
+      "the letters have been posted by me"
+    ]
+  },
+  {
+    "id": 20,
+    "year": 2007,
+    "label": "H.S.L.C. - 2007 (b)",
+    "type": "subjective",
+    "q": "The lady helps the poor.",
+    "ans": [
+      "the poor are helped by the lady"
+    ]
+  },
+  {
+    "id": 21,
+    "year": 2008,
+    "label": "H.S.L.C. - 2008 (a)",
+    "type": "subjective",
+    "q": "He is writing a letter.",
+    "ans": [
+      "a letter is being written by him"
+    ]
+  },
+  {
+    "id": 22,
+    "year": 2008,
+    "label": "H.S.L.C. - 2008 (b)",
+    "type": "subjective",
+    "q": "The hunter killed the tiger.",
+    "ans": [
+      "the tiger was killed by the hunter"
+    ]
+  },
+  {
+    "id": 23,
+    "year": 2009,
+    "label": "H.S.L.C. - 2009 (a)",
+    "type": "subjective",
+    "q": "The workers repaired the bridge.",
+    "ans": [
+      "the bridge was repaired by the workers"
+    ]
+  },
+  {
+    "id": 24,
+    "year": 2009,
+    "label": "H.S.L.C. - 2009 (b)",
+    "type": "subjective",
+    "q": "I have bought a few books.",
+    "ans": [
+      "a few books have been bought by me"
+    ]
+  },
+  {
+    "id": 25,
+    "year": 2010,
+    "label": "H.S.L.C. - 2010 (a)",
+    "type": "subjective",
+    "q": "We discussed the matter thoroughly.",
+    "ans": [
+      "the matter was discussed thoroughly by us"
+    ]
+  },
+  {
+    "id": 26,
+    "year": 2010,
+    "label": "H.S.L.C. - 2010 (b)",
+    "type": "subjective",
+    "q": "I delivered all the letters.",
+    "ans": [
+      "all the letters were delivered by me"
+    ]
+  },
+  {
+    "id": 27,
+    "year": 2011,
+    "label": "H.S.L.C. - 2011 (a)",
+    "type": "subjective",
+    "q": "The members elected him secretary.",
+    "ans": [
+      "he was elected secretary by the members"
+    ]
+  },
+  {
+    "id": 28,
+    "year": 2011,
+    "label": "H.S.L.C. - 2011 (b)",
+    "type": "subjective",
+    "q": "The grandmother looks after the child.",
+    "ans": [
+      "the child is looked after by the grandmother"
+    ]
+  },
+  {
+    "id": 29,
+    "year": 2012,
+    "label": "H.S.L.C. - 2012 (a)",
+    "type": "subjective",
+    "q": "Children like sweets.",
+    "ans": [
+      "sweets are liked by children"
+    ]
+  },
+  {
+    "id": 30,
+    "year": 2012,
+    "label": "H.S.L.C. - 2012 (b)",
+    "type": "subjective",
+    "q": "By whom can this be done?",
+    "ans": [
+      "who can do this"
+    ]
+  },
+  {
+    "id": 31,
+    "year": 2014,
+    "label": "H.S.L.C. - 2014 (a)",
+    "type": "subjective",
+    "q": "Accidents are caused by carelessness.",
+    "ans": [
+      "carelessness causes accidents"
+    ]
+  },
+  {
+    "id": 32,
+    "year": 2014,
+    "label": "H.S.L.C. - 2014 (b)",
+    "type": "subjective",
+    "q": "Who did this work?",
+    "ans": [
+      "by whom was this work done"
+    ]
+  },
+  {
+    "id": 33,
+    "year": 2015,
+    "label": "H.S.L.C. - 2015 (a)",
+    "type": "subjective",
+    "q": "We were surprised at his conduct.",
+    "ans": [
+      "his conduct surprised us"
+    ]
+  },
+  {
+    "id": 34,
+    "year": 2015,
+    "label": "H.S.L.C. - 2015 (b)",
+    "type": "subjective",
+    "q": "Why did your father refuse such an honourable job?",
+    "ans": [
+      "why was such an honourable job refused by your father"
+    ]
+  },
+  {
+    "id": 35,
+    "year": 2016,
+    "label": "H.S.L.C. - 2016 (a)",
+    "type": "subjective",
+    "q": "The students elected him secretary.",
+    "ans": [
+      "he was elected secretary by the students"
+    ]
+  },
+  {
+    "id": 36,
+    "year": 2016,
+    "label": "H.S.L.C. - 2016 (b)",
+    "type": "subjective",
+    "q": "The stage was decorated by the students.",
+    "ans": [
+      "the students decorated the stage"
+    ]
+  },
+  {
+    "id": 37,
+    "year": 2017,
+    "label": "H.S.L.C. - 2017 (a)",
+    "type": "subjective",
+    "q": "People speak English all over the world.",
+    "ans": [
+      "english is spoken all over the world"
+    ]
+  },
+  {
+    "id": 38,
+    "year": 2017,
+    "label": "H.S.L.C. - 2017 (b)",
+    "type": "subjective",
+    "q": "America was discovered by Columbus.",
+    "ans": [
+      "columbus discovered america"
+    ]
+  },
+  {
+    "id": 39,
+    "year": 2018,
+    "label": "H.S.L.C. - 2018 (a)",
+    "type": "subjective",
+    "q": "The letters have been posted.",
+    "ans": [
+      "someone has posted the letters"
+    ]
+  },
+  {
+    "id": 40,
+    "year": 2018,
+    "label": "H.S.L.C. - 2018 (b)",
+    "type": "subjective",
+    "q": "He did the work alone.",
+    "ans": [
+      "the work was done alone by him"
+    ]
+  },
+  {
+    "id": 41,
+    "year": 2019,
+    "label": "H.S.L.C. - 2019 (a)",
+    "type": "subjective",
+    "q": "I have lost my English textbook.",
+    "ans": [
+      "my english textbook has been lost by me"
+    ]
+  },
+  {
+    "id": 42,
+    "year": 2019,
+    "label": "H.S.L.C. - 2019 (b)",
+    "type": "subjective",
+    "q": "He was punished for his misconduct.",
+    "ans": [
+      "the teacher punished him for his misconduct",
+      "they punished him for his misconduct"
+    ]
+  },
+  {
+    "id": 43,
+    "year": 2020,
+    "label": "H.S.L.C. - 2020 (a)",
+    "type": "subjective",
+    "q": "I do not know his brother.",
+    "ans": [
+      "his brother is not known to me"
+    ]
+  },
+  {
+    "id": 44,
+    "year": 2020,
+    "label": "H.S.L.C. - 2020 (b)",
+    "type": "subjective",
+    "q": "English is spoken by many people all over the world.",
+    "ans": [
+      "many people speak english all over the world"
+    ]
+  },
+  {
+    "id": 45,
+    "year": 2022,
+    "label": "H.S.L.C. - 2022 (a)",
+    "type": "subjective",
+    "q": "Shakespeare wrote the play, Hamlet.",
+    "ans": [
+      "the play hamlet was written by shakespeare"
+    ]
+  },
+  {
+    "id": 46,
+    "year": 2022,
+    "label": "H.S.L.C. - 2022 (b)",
+    "type": "subjective",
+    "q": "My pen has been stolen.",
+    "ans": [
+      "someone has stolen my pen"
+    ]
+  },
+  {
+    "id": 47,
+    "year": 2023,
+    "label": "H.S.L.C. - 2023 (a)",
+    "type": "subjective",
+    "q": "Whom did you call? (Change into Passive)",
+    "ans": [
+      "who was called by you"
+    ]
+  },
+  {
+    "id": 48,
+    "year": 2023,
+    "label": "H.S.L.C. - 2023 (b)",
+    "type": "subjective",
+    "q": "The glass was not broken by the boy. (Change into Active)",
+    "ans": [
+      "the boy did not break the glass"
+    ]
+  },
+  {
+    "id": 49,
+    "year": 2023,
+    "label": "H.S.L.C. - 2023 (MCQ)",
+    "type": "mcq",
+    "q": "\"He was writing a letter.\" Choose the correct passive voice form for the given sentence.",
+    "ans": [
+      "a letter was being written by him"
+    ],
+    "options": [
+      "A letter was being written by him.",
+      "A letter was wrote by him.",
+      "He wrote a letter.",
+      "He was being writing a letter."
+    ]
+  },
+  {
+    "id": 50,
+    "year": 2024,
+    "label": "H.S.L.C. - 2024 (MCQ)",
+    "type": "mcq",
+    "q": "\"Let the door be closed.\" Choose the correct active voice form for the given sentence.",
+    "ans": [
+      "close the door"
+    ],
+    "options": [
+      "You closed the door.",
+      "Closed the door.",
+      "Door closed please.",
+      "Close the door."
+    ]
+  },
+  {
+    "id": 51,
+    "year": 2025,
+    "label": "H.S.L.C. - 2025 (MCQ)",
+    "type": "mcq",
+    "q": "Choose the option that correctly changes the voice of the given sentence: I cooked all the dessert items served yesterday.",
+    "ans": [
+      "all the dessert items served yesterday were cooked by me"
+    ],
+    "options": [
+      "All the dessert items served yesterday were cooked by me.",
+      "All the dessert items served yesterday were my cooking.",
+      "All the dessert items are cooked by me which were served yesterday.",
+      "All the dessert items cooked by me was served yesterday."
+    ]
+  },
+  {
+    "id": 52,
+    "year": 2026,
+    "label": "H.S.L.C. - 2026",
+    "type": "subjective",
+    "q": "Turn the sentence into passive voice: Very few people enjoy Harold Pinter's black comedy.",
+    "ans": [
+      "harold pinters black comedy is enjoyed by very few people"
+    ]
+  }
+];
+
+    const EXAM_BANK = [
+      { id: "m1", tag: "tense", label: "HSLC 2023 MCQ", q: '"He was writing a letter." Choose the correct passive voice form.', options: ["A letter was being written by him.", "A letter was wrote by him.", "He wrote a letter.", "He was being writing a letter."], correct: 0, exp: "Past Continuous active (was/were + V1+ing) changes to Passive using 'was/were + being + V3'." },
+      { id: "m2", tag: "special", label: "HSLC 2024 MCQ", q: '"Let the door be closed." Choose the correct active voice form.', options: ["You closed the door.", "Closed the door.", "Door closed please.", "Close the door."], correct: 3, exp: "Imperative passive 'Let + object + be + V3' converts back to 'V1 + object' -> 'Close the door.'." },
+      { id: "m3", tag: "tense", label: "HSLC 2025 MCQ", q: 'Choose the correct voice change: "I cooked all the dessert items served yesterday."', options: ["All the dessert items served yesterday were cooked by me.", "All the dessert items served yesterday were my cooking.", "All the dessert items are cooked by me which were served yesterday.", "All the dessert items cooked by me was served yesterday."], correct: 0, exp: "Simple Past ('cooked') in passive becomes 'were cooked' with plural subject." },
+      { id: "m4", tag: "tense", label: "Tense Rule", q: 'Choose the correct passive voice: "We have completed the work."', options: ["The work has been completed by us.", "The work have been completed by us.", "The work was completed by us.", "The work is being completed by us."], correct: 0, exp: "Present Perfect ('have + V3') changes to 'has/have + been + V3'." },
+      { id: "m5", tag: "tense", label: "Tense Rule", q: 'Choose the correct passive voice: "People speak English all over the world."', options: ["English is spoken all over the world.", "English was spoken all over the world.", "English has spoken all over the world.", "English is being spoken all over the world."], correct: 0, exp: "Simple Present ('speak') in passive uses 'is/am/are + V3'." },
+      { id: "m6", tag: "tense", label: "Tense Rule", q: 'Choose the correct active voice: "The stage was decorated by the students."', options: ["The students decorate the stage.", "The students decorated the stage.", "The students are decorating the stage.", "The students had decorated the stage."], correct: 1, exp: "'was decorated' is Simple Past passive; active form uses 'decorated'." },
+      { id: "m7", tag: "special", label: "Preposition Rule", q: 'Choose the correct passive voice: "I do not know his address."', options: ["His address is not known by me.", "His address is not known to me.", "His address was not known to me.", "His address does not known to me."], correct: 1, exp: "'know' takes preposition 'to' in passive voice: 'is not known to me'." },
+      { id: "m8", tag: "special", label: "Preposition Rule", q: 'Choose the correct active voice: "We were surprised at his conduct."', options: ["His conduct surprises us.", "His conduct surprised us.", "His conduct was surprising us.", "His conduct had surprised us."], correct: 1, exp: "'were surprised at' is Simple Past passive; active form is 'His conduct surprised us.'." },
+      { id: "m9", tag: "special", label: "Interrogative Rule", q: 'Choose the correct passive voice: "Who did this work?"', options: ["Who was this work done?", "By whom was this work done?", "Whom was this work done by?", "By whom did this work done?"], correct: 1, exp: "'Who' becomes 'By whom' in passive voice." },
+      { id: "m10", tag: "special", label: "Interrogative Rule", q: 'Choose the correct active voice: "By whom can this be done?"', options: ["Who can do this?", "Whom can do this?", "Who could do this?", "Who did this?"], correct: 0, exp: "'By whom + modal + be + V3' converts back to 'Who + modal + V1 + object'." },
+      { id: "m11", tag: "special", label: "Implied Agent", q: 'Choose the correct active voice: "My pen has been stolen."', options: ["Someone has stolen my pen.", "Someone stole my pen.", "Someone is stealing my pen.", "Someone had stolen my pen."], correct: 0, exp: "'has been stolen' with implied agent becomes 'Someone has stolen my pen.'." },
+      { id: "m12", tag: "tense", label: "HSLC 2026 Pattern", q: 'Choose the correct passive voice: "Very few people enjoy black comedy."', options: ["Black comedy is enjoyed by very few people.", "Black comedy was enjoyed by very few people.", "Very few people are enjoyed by black comedy.", "Black comedy has been enjoyed by very few people."], correct: 0, exp: "Simple Present ('enjoy') becomes 'is enjoyed' with singular subject." }
+    ];
+
+    const API_URL_KEY = "studysphare_api_url_v1";
+    const STUDENT_KEY = "studysphare_current_student_v1";
+    const PYQ_KEY = "studysphare_voice_pyq_v1";
+
+    let apiBaseUrl = localStorage.getItem(API_URL_KEY) || "http://127.0.0.1:5000";
+    let currentStudent = JSON.parse(localStorage.getItem(STUDENT_KEY) || "null");
+    let progress = JSON.parse(localStorage.getItem(PYQ_KEY) || "{}");
+    let onlineHistory = [];
+    let onlineNotesBySubject = {};
+    let mode = "practice", range = "all", query = "", selectedNoteSubject = "English";
+    let selectedTimerMins = 10, examQuestions = [], examAnswers = {}, examCurrentIdx = 0, examSecondsLeft = 600, examTimerId = null;
+
+    const norm = (s) => (s || "").toLowerCase().replace(/[^a-z0-9\s]/g, "").replace(/\s+/g, " ").trim();
+    const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const saveProgress = () => localStorage.setItem(PYQ_KEY, JSON.stringify(progress));
+
+    function setApiBase(url) {
+      apiBaseUrl = (url || "http://127.0.0.1:5000").trim().replace(/\/+$/, "");
+      localStorage.setItem(API_URL_KEY, apiBaseUrl);
+      document.getElementById("apiBaseInput").value = apiBaseUrl;
+    }
+
+    async function apiFetch(path, options = {}) {
+      const res = await fetch(apiBaseUrl + path, {
+        headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+        ...options
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      return data;
+    }
+
+    async function checkBackendHealth() {
+      const el = document.getElementById("heroBackendStatus");
+      try {
+        await apiFetch("/api/health");
+        if (el) el.textContent = `Backend Connected (${apiBaseUrl}) • ${currentStudent ? "Student: " + currentStudent.name : "Not Logged In"}`;
+      } catch (e) {
+        if (el) el.textContent = `Backend Offline (${apiBaseUrl}) • Start Flask server to sync online`;
+      }
+    }
+
+    function updateAccountUi() {
+      document.getElementById("hdrUserSub").textContent = currentStudent
+        ? `${currentStudent.name} • ${currentStudent.class_name}`
+        : "SEBA Class X • Online Backend";
+      const banner = document.getElementById("loggedInBanner");
+      if (currentStudent) {
+        banner.style.display = "block";
+        document.getElementById("activeStudentName").textContent = `${currentStudent.name} (${currentStudent.class_name})`;
+        document.getElementById("activeStudentEmail").textContent = `Email: ${currentStudent.email} • ID #${currentStudent.id}`;
+      } else {
+        banner.style.display = "none";
+      }
+      checkBackendHealth();
+    }
+
+    function switchView(v) {
+      document.querySelectorAll(".view-section").forEach((s) => s.classList.toggle("active", s.id === "view-" + v));
+      document.querySelectorAll(".bnav-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === v));
+      document.getElementById("menuDrawer").classList.remove("open");
+      if (v === "home") checkBackendHealth();
+      if (v === "account") updateAccountUi();
+      if (v === "pyq") renderPyq();
+      if (v === "notes") loadAndRenderNotes();
+      if (v === "dashboard") loadAndRenderDashboard();
+    }
+
+    function updateStats() {
+      const vals = Object.values(progress), att = vals.filter((x) => x.done).length, cor = vals.filter((x) => x.ok).length;
+      document.getElementById("totalCount").textContent = QUESTIONS.length;
+      document.getElementById("attemptedCount").textContent = att;
+      document.getElementById("correctCount").textContent = cor;
+      document.getElementById("accuracyVal").textContent = (att ? Math.round((cor / att) * 100) : 0) + "%";
+    }
+
+    function renderPyq() {
+      updateStats();
+      const q = norm(query);
+      const items = QUESTIONS.filter((item) => {
+        if (range === "1998-2005" && (item.year < 1998 || item.year > 2005)) return false;
+        if (range === "2006-2015" && (item.year < 2006 || item.year > 2015)) return false;
+        if (range === "2016-2026" && (item.year < 2016 || item.year > 2026)) return false;
+        if (range === "mcq" && item.type !== "mcq") return false;
+        return !q || norm(item.label + " " + item.q).includes(q);
+      });
+      const area = document.getElementById("listArea");
+      if (!items.length) { area.innerHTML = '<div class="q-card">No matching questions found.</div>'; return; }
+      area.innerHTML = items.map((item, idx) => {
+        const p = progress[item.id] || {}, ansText = item.ans[0] || "";
+        let bodyHtml = mode === "revision"
+          ? `<div class="rev-ans"><strong>Answer:</strong> ${esc(ansText)}</div>`
+          : (item.type === "mcq" && item.options
+              ? `<div class="opts">${item.options.map((opt) => `<label class="opt"><input type="radio" name="q_${item.id}" value="${esc(opt)}" ${p.val === opt ? "checked" : ""} /><span>${esc(opt)}</span></label>`).join("")}</div><div class="btn-row"><button class="btn-primary check-btn" data-id="${item.id}" type="button">Check Answer</button><button class="btn-secondary show-btn" data-id="${item.id}" type="button">Show Answer</button></div>`
+              : `<input id="inp_${item.id}" class="ans-input" type="text" placeholder="Type transformed sentence..." value="${esc(p.val || "")}" /><div class="btn-row"><button class="btn-primary check-btn" data-id="${item.id}" type="button">Check Answer</button><button class="btn-secondary show-btn" data-id="${item.id}" type="button">Show Answer</button></div>`);
+        return `<article class="q-card"><div class="q-top"><span class="q-num">#${idx + 1}</span><span class="q-badge ${item.type === "mcq" ? "mcq-badge" : ""}">${item.type === "mcq" ? "MCQ" : "Voice Change"}</span></div><div class="q-year">${esc(item.label)}</div><p class="q-text">${esc(item.q)}</p>${bodyHtml}<div id="msg_${item.id}" class="${p.done ? (p.ok ? "msg show ok" : "msg show err") : "msg"}">${esc(p.done ? (p.ok ? "Correct!" : "Expected: " + ansText) : "")}</div></article>`;
+      }).join("");
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, sec);
+      return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+    }
+
+    function startExam() {
+      const setVal = document.getElementById("examSetSelect").value;
+      examQuestions = setVal === "all" ? [...EXAM_BANK] : EXAM_BANK.filter((i) => i.tag === setVal);
+      examAnswers = {}; examCurrentIdx = 0; examSecondsLeft = selectedTimerMins * 60;
+      document.getElementById("examSetupCard").style.display = "none";
+      document.getElementById("examResultBox").style.display = "none";
+      document.getElementById("examActiveBox").style.display = "block";
+      document.getElementById("examTimerDisplay").textContent = formatTime(examSecondsLeft);
+      if (examTimerId) clearInterval(examTimerId);
+      examTimerId = setInterval(() => {
+        examSecondsLeft -= 1;
+        document.getElementById("examTimerDisplay").textContent = formatTime(examSecondsLeft);
+        if (examSecondsLeft <= 0) finishExam(true);
+      }, 1000);
+      renderExamQuestion();
+    }
+
+    function renderExamQuestion() {
+      const item = examQuestions[examCurrentIdx]; if (!item) return;
+      document.getElementById("examProgressLabel").textContent = `Question ${examCurrentIdx + 1} of ${examQuestions.length} • ${item.label}`;
+      const chosen = examAnswers[item.id];
+      document.getElementById("examQuestionCard").innerHTML = `
+        <div class="q-top"><span class="q-num">Q${examCurrentIdx + 1}</span><span class="q-badge mcq-badge">${esc(item.label)}</span></div>
+        <p class="q-text">${esc(item.q)}</p>
+        <div class="opts">${item.options.map((opt, idx) => `
+          <label class="opt ${chosen === idx ? "selected" : ""}">
+            <input type="radio" name="exam_opt" value="${idx}" ${chosen === idx ? "checked" : ""} />
+            <span>${esc(opt)}</span>
+          </label>`).join("")}</div>`;
+      document.getElementById("prevExamQBtn").disabled = examCurrentIdx === 0;
+      document.getElementById("nextExamQBtn").textContent = examCurrentIdx === examQuestions.length - 1 ? "Last Question" : "Next →";
+      document.getElementById("examPalette").innerHTML = examQuestions.map((qItem, idx) => {
+        const done = examAnswers[qItem.id] !== undefined;
+        return `<button class="pal-btn ${done ? "answered" : ""} ${idx === examCurrentIdx ? "current" : ""}" data-qidx="${idx}" type="button">${idx + 1}</button>`;
+      }).join("");
+    }
+
+    async function finishExam(autoSubmitted) {
+      if (examTimerId) { clearInterval(examTimerId); examTimerId = null; }
+      let correct = 0, wrong = 0, skipped = 0;
+      const reviewHtml = examQuestions.map((item, idx) => {
+        const userIdx = examAnswers[item.id];
+        const isCorrect = userIdx === item.correct;
+        if (userIdx === undefined) skipped += 1; else if (isCorrect) correct += 1; else wrong += 1;
+        return `<div class="q-card">
+          <div class="q-top"><span class="q-num">Q${idx + 1} • ${esc(item.label)}</span><span class="q-badge ${isCorrect ? "mcq-badge" : ""}">${userIdx === undefined ? "Skipped" : (isCorrect ? "Correct" : "Incorrect")}</span></div>
+          <p class="q-text">${esc(item.q)}</p>
+          <div class="opts" style="margin-bottom:8px;">${item.options.map((opt, oIdx) => {
+            let cls = "opt";
+            if (oIdx === item.correct) cls += " correct-opt";
+            else if (oIdx === userIdx && !isCorrect) cls += " wrong-opt";
+            return `<div class="${cls}"><span>${esc(opt)}${oIdx === item.correct ? " ✓" : (oIdx === userIdx ? " ✗" : "")}</span></div>`;
+          }).join("")}</div>
+          <div class="exp-box"><strong>Explanation:</strong> ${esc(item.exp)}</div>
+        </div>`;
+      }).join("");
+
+      const total = examQuestions.length || 1;
+      const acc = Math.round((correct / total) * 100);
+      const setName = document.getElementById("examSetSelect").selectedOptions[0].textContent;
+
+      let syncNote = "Login required to save test history in database.";
+      if (currentStudent) {
+        try {
+          await apiFetch("/api/tests/submit", {
+            method: "POST",
+            body: JSON.stringify({
+              student_id: currentStudent.id, test_title: setName,
+              score_text: `${correct}/${total}`, accuracy: acc,
+              correct_count: correct, wrong_count: wrong, skipped_count: skipped
+            })
+          });
+          syncNote = "Saved to online database test history.";
+        } catch (e) {
+          syncNote = "Could not reach backend: " + e.message;
+        }
+      }
+
+      document.getElementById("examActiveBox").style.display = "none";
+      const resBox = document.getElementById("examResultBox");
+      resBox.style.display = "block";
+      resBox.innerHTML = `<div class="card">
+        <span class="mini-pill" style="margin-top:0;margin-bottom:8px;">${autoSubmitted ? "Time Up • Auto-Submitted" : "Exam Completed"}</span>
+        <h2>Score: ${correct} / ${total} (${acc}%)</h2>
+        <p class="muted">Correct: <strong>${correct}</strong> • Wrong: <strong>${wrong}</strong> • Skipped: <strong>${skipped}</strong></p>
+        <p class="muted" style="font-size:13px;">${esc(syncNote)}</p>
+        <div class="btn-row" style="margin-top:12px;">
+          <button id="retakeExamBtn" class="btn-primary" type="button">Retake Test</button>
+          <button id="backToSetupBtn" class="btn-secondary" type="button">Change Test / Timer</button>
+          <button class="btn-secondary" data-jump="dashboard" type="button">Open Dashboard</button>
+        </div>
+      </div>
+      <h3 style="margin:12px 0 8px;">Answer Key &amp; Explanations</h3>
+      <div class="q-list">${reviewHtml}</div>`;
+      resBox.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    async function loadAndRenderDashboard() {
+      const pyqSolved = Object.values(progress).filter((x) => x.done).length;
+      document.getElementById("dashPyqSolved").textContent = `${pyqSolved}/${QUESTIONS.length}`;
+      if (!currentStudent) {
+        document.getElementById("dashHeading").textContent = "Student Dashboard";
+        document.getElementById("dashLoginPrompt").textContent = "Login via Account tab to load online test history.";
+        document.getElementById("dashExamsCount").textContent = "0";
+        document.getElementById("dashBestScore").textContent = "0%";
+        document.getElementById("dashAvgAcc").textContent = "0%";
+        document.getElementById("examHistoryList").innerHTML = '<p class="muted">Please login to view database test history.</p>';
+        return;
+      }
+      document.getElementById("dashHeading").textContent = `${currentStudent.name}'s Dashboard`;
+      document.getElementById("dashLoginPrompt").textContent = `Synced with ${apiBaseUrl}`;
+      try {
+        const data = await apiFetch(`/api/tests/history/${currentStudent.id}`);
+        onlineHistory = data.history || [];
+        const totalExams = onlineHistory.length;
+        const best = totalExams ? Math.max(...onlineHistory.map((h) => h.accuracy)) : 0;
+        const avg = totalExams ? Math.round(onlineHistory.reduce((s, h) => s + h.accuracy, 0) / totalExams) : 0;
+        document.getElementById("dashExamsCount").textContent = totalExams;
+        document.getElementById("dashBestScore").textContent = best + "%";
+        document.getElementById("dashAvgAcc").textContent = avg + "%";
+        document.getElementById("examHistoryList").innerHTML = totalExams
+          ? onlineHistory.map((h) => `<div class="history-row"><div><div style="font-weight:700;">${esc(h.test_title)}</div><div class="muted" style="font-size:12.5px;">Correct: ${h.correct_count} • Wrong: ${h.wrong_count} • Skipped: ${h.skipped_count}</div></div><span class="q-badge mcq-badge" style="font-size:13px;padding:6px 11px;">${esc(h.score_text)} (${h.accuracy}%)</span></div>`).join("")
+          : '<p class="muted">No test history found in database yet.</p>';
+      } catch (e) {
+        document.getElementById("examHistoryList").innerHTML = `<p class="muted">Failed to load online history: ${esc(e.message)}</p>`;
+      }
+    }
+
+    function openPdfReader(title, href, fileName) {
+      const panel = document.getElementById("pdfReaderPanel");
+      document.getElementById("readerPdfTitle").textContent = title || "Notes PDF";
+      document.getElementById("readerPdfFrame").src = href || "";
+      const dl = document.getElementById("readerDownloadBtn");
+      dl.href = href || "#";
+      dl.setAttribute("download", fileName || "notes.pdf");
+      panel.style.display = "block";
+      panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    async function loadAndRenderNotes() {
+      const box = document.getElementById("subjectPdfList");
+      box.innerHTML = '<div class="card muted">Loading subject PDFs from backend...</div>';
+      try {
+        const data = await apiFetch(`/api/notes?subject=${encodeURIComponent(selectedNoteSubject)}`);
+        const list = data.notes || [];
+        onlineNotesBySubject[selectedNoteSubject] = list;
+        if (!list.length) {
+          box.innerHTML = `<div class="card muted">No PDF in ${esc(selectedNoteSubject)} yet. Add from Admin Dashboard.</div>`;
+          return;
+        }
+        box.innerHTML = list.map((item, idx) => {
+          const dlName = (item.title.toLowerCase().replace(/[^a-z0-9]+/g, "-") || "notes") + ".pdf";
+          return `<div class="card"><div style="display:flex;gap:12px;align-items:flex-start;"><div style="width:52px;height:52px;border-radius:12px;background:#fef3c7;border:1px solid #fcd34d;display:flex;align-items:center;justify-content:center;font-weight:800;color:#92400e;font-size:13px;flex-shrink:0;">PDF</div><div style="min-width:0;flex:1;"><div style="font-size:12px;color:var(--muted);font-weight:600;">${esc(item.subject)} • Notes PDF</div><div style="font-size:16px;font-weight:700;margin:2px 0 10px;">${esc(item.title)}</div></div></div><div class="btn-row"><button class="btn-primary view-pdf-btn" data-idx="${idx}" type="button" style="flex:1;padding:10px;">👁 View PDF</button><a class="btn-secondary" href="${esc(item.pdf_url)}" download="${esc(dlName)}" style="text-decoration:none;padding:10px 14px;display:inline-flex;align-items:center;">Download</a></div></div>`;
+        }).join("");
+      } catch (e) {
+        box.innerHTML = `<div class="card muted">Backend unavailable (${esc(e.message)}). Start Flask server to load notes.</div>`;
+      }
+    }
+
+    async function loadAdminOverview() {
+      const key = document.getElementById("adminKeyInput").value.trim();
+      const msg = document.getElementById("adminMsg");
+      try {
+        const data = await apiFetch("/api/admin/overview", { headers: { "X-Admin-Key": key } });
+        msg.className = "msg show ok"; msg.textContent = "Admin dashboard loaded from database.";
+        document.getElementById("adminPanelContent").style.display = "block";
+        document.getElementById("admStudentsCount").textContent = data.counts.students;
+        document.getElementById("admAttemptsCount").textContent = data.counts.attempts;
+        document.getElementById("admNotesCount").textContent = data.counts.notes;
+        document.getElementById("admApiStatus").textContent = "OK";
+        document.getElementById("admNotesList").innerHTML = (data.notes || []).map((n) => `<div class="history-row"><div><strong>${esc(n.title)}</strong><div class="muted" style="font-size:12px;">${esc(n.subject)} • ${esc(n.pdf_url)}</div></div><button class="btn-secondary adm-del-note" data-id="${n.id}" type="button">Delete</button></div>`).join("") || '<p class="muted">No notes in database.</p>';
+        document.getElementById("admStudentsList").innerHTML = (data.students || []).map((s) => `<div class="history-row"><div><strong>${esc(s.name)}</strong> (${esc(s.class_name)})<div class="muted" style="font-size:12px;">${esc(s.email)}</div></div><span class="q-badge">ID #${s.id}</span></div>`).join("") || '<p class="muted">No students registered yet.</p>';
+        document.getElementById("admAttemptsList").innerHTML = (data.attempts || []).map((a) => `<div class="history-row"><div><strong>${esc(a.student_name)}</strong> • ${esc(a.test_title)}<div class="muted" style="font-size:12px;">${esc(a.email)}</div></div><span class="q-badge mcq-badge">${esc(a.score_text)} (${a.accuracy}%)</span></div>`).join("") || '<p class="muted">No attempts yet.</p>';
+      } catch (e) {
+        msg.className = "msg show err"; msg.textContent = e.message;
+      }
+    }
+
+    document.getElementById("menuToggleBtn").addEventListener("click", () => document.getElementById("menuDrawer").classList.toggle("open"));
+    document.getElementById("quickAccountBtn").addEventListener("click", () => switchView("account"));
+    document.querySelector(".bottom-nav").addEventListener("click", (e) => { const b = e.target.closest(".bnav-btn"); if (b) { switchView(b.dataset.view); window.scrollTo({ top: 0, behavior: "smooth" }); } });
+    document.body.addEventListener("click", (e) => { const j = e.target.closest("[data-jump]"); if (j) { switchView(j.dataset.jump); window.scrollTo({ top: 0, behavior: "smooth" }); } });
+    document.getElementById("saveApiUrlBtn").addEventListener("click", () => { setApiBase(document.getElementById("apiBaseInput").value); const m = document.getElementById("apiStatusMsg"); m.className = "msg show ok"; m.textContent = "API URL saved: " + apiBaseUrl; checkBackendHealth(); });
+    document.getElementById("checkApiBtn").addEventListener("click", async () => { setApiBase(document.getElementById("apiBaseInput").value); const m = document.getElementById("apiStatusMsg"); try { const h = await apiFetch("/api/health"); m.className = "msg show ok"; m.textContent = `Connected: ${h.status} (${h.phase})`; } catch (e) { m.className = "msg show err"; m.textContent = "Connection failed: " + e.message; } checkBackendHealth(); });
+    document.getElementById("showLoginTabBtn").addEventListener("click", () => { document.getElementById("loginFormBox").style.display = "block"; document.getElementById("registerFormBox").style.display = "none"; document.getElementById("showLoginTabBtn").className = "btn-primary"; document.getElementById("showRegisterTabBtn").className = "btn-secondary"; });
+    document.getElementById("showRegisterTabBtn").addEventListener("click", () => { document.getElementById("loginFormBox").style.display = "none"; document.getElementById("registerFormBox").style.display = "block"; document.getElementById("showRegisterTabBtn").className = "btn-primary"; document.getElementById("showLoginTabBtn").className = "btn-secondary"; });
+    document.getElementById("loginSubmitBtn").addEventListener("click", async () => { const email = document.getElementById("loginEmailInput").value.trim(), password = document.getElementById("loginPassInput").value, m = document.getElementById("authMsg"); try { const data = await apiFetch("/api/auth/login", { method: "POST", body: JSON.stringify({ email, password }) }); currentStudent = data.student; localStorage.setItem(STUDENT_KEY, JSON.stringify(currentStudent)); m.className = "msg show ok"; m.textContent = `Welcome back, ${currentStudent.name}!`; updateAccountUi(); } catch (e) { m.className = "msg show err"; m.textContent = e.message; } });
+    document.getElementById("registerSubmitBtn").addEventListener("click", async () => { const name = document.getElementById("regNameInput").value.trim(), email = document.getElementById("regEmailInput").value.trim(), class_name = document.getElementById("regClassInput").value.trim() || "Class 10", password = document.getElementById("regPassInput").value, m = document.getElementById("authMsg"); try { const data = await apiFetch("/api/auth/register", { method: "POST", body: JSON.stringify({ name, email, class_name, password }) }); currentStudent = data.student; localStorage.setItem(STUDENT_KEY, JSON.stringify(currentStudent)); m.className = "msg show ok"; m.textContent = `Registered & logged in as ${currentStudent.name}.`; updateAccountUi(); } catch (e) { m.className = "msg show err"; m.textContent = e.message; } });
+    document.getElementById("logoutStudentBtn").addEventListener("click", () => { currentStudent = null; localStorage.removeItem(STUDENT_KEY); updateAccountUi(); });
+    document.getElementById("practiceBtn").addEventListener("click", () => { mode = "practice"; document.getElementById("practiceBtn").className = "btn-primary"; document.getElementById("revisionBtn").className = "btn-secondary"; renderPyq(); });
+    document.getElementById("revisionBtn").addEventListener("click", () => { mode = "revision"; document.getElementById("revisionBtn").className = "btn-primary"; document.getElementById("practiceBtn").className = "btn-secondary"; renderPyq(); });
+    document.getElementById("resetBtn").addEventListener("click", () => { progress = {}; saveProgress(); renderPyq(); });
+    document.getElementById("filterChips").addEventListener("click", (e) => { const c = e.target.closest(".chip"); if (!c) return; range = c.dataset.range; document.querySelectorAll("#filterChips .chip").forEach((x) => x.classList.remove("active")); c.classList.add("active"); renderPyq(); });
+    document.getElementById("pyqSearchBox").addEventListener("input", (e) => { query = e.target.value; renderPyq(); });
+    document.getElementById("listArea").addEventListener("click", (e) => {
+      const check = e.target.closest(".check-btn");
+      if (check) {
+        const id = Number(check.dataset.id), item = QUESTIONS.find((x) => x.id === id); if (!item) return;
+        let val = item.type === "mcq" ? (document.querySelector(`input[name="q_${id}"]:checked`)?.value || "") : (document.getElementById("inp_" + id)?.value || "");
+        const ok = item.ans.some((a) => norm(a) === norm(val));
+        progress[id] = { done: true, ok, val }; saveProgress(); updateStats();
+        const msg = document.getElementById("msg_" + id); msg.className = "msg show " + (ok ? "ok" : "err"); msg.textContent = ok ? "Correct!" : "Expected: " + item.ans[0]; return;
+      }
+      const show = e.target.closest(".show-btn");
+      if (show) { const id = Number(show.dataset.id), item = QUESTIONS.find((x) => x.id === id); if (!item) return; const msg = document.getElementById("msg_" + id); msg.className = "msg show info"; msg.textContent = "Answer: " + item.ans[0]; }
+    });
+    document.getElementById("timerChoiceChips").addEventListener("click", (e) => { const c = e.target.closest(".chip"); if (!c) return; selectedTimerMins = Number(c.dataset.mins) || 10; document.querySelectorAll("#timerChoiceChips .chip").forEach((x) => x.classList.remove("active")); c.classList.add("active"); });
+    document.getElementById("startExamBtn").addEventListener("click", startExam);
+    document.getElementById("examQuestionCard").addEventListener("change", (e) => { const radio = e.target.closest('input[name="exam_opt"]'); if (!radio) return; const qObj = examQuestions[examCurrentIdx]; if (qObj) { examAnswers[qObj.id] = Number(radio.value); renderExamQuestion(); } });
+    document.getElementById("prevExamQBtn").addEventListener("click", () => { if (examCurrentIdx > 0) { examCurrentIdx -= 1; renderExamQuestion(); } });
+    document.getElementById("nextExamQBtn").addEventListener("click", () => { if (examCurrentIdx < examQuestions.length - 1) { examCurrentIdx += 1; renderExamQuestion(); } });
+    document.getElementById("examPalette").addEventListener("click", (e) => { const b = e.target.closest(".pal-btn"); if (!b) return; examCurrentIdx = Number(b.dataset.qidx); renderExamQuestion(); });
+    document.getElementById("submitExamBtn").addEventListener("click", () => finishExam(false));
+    document.getElementById("examResultBox").addEventListener("click", (e) => { if (e.target.closest("#retakeExamBtn")) startExam(); if (e.target.closest("#backToSetupBtn")) { document.getElementById("examResultBox").style.display = "none"; document.getElementById("examSetupCard").style.display = "block"; } });
+    document.getElementById("refreshHistoryBtn").addEventListener("click", loadAndRenderDashboard);
+    document.getElementById("notesSubjectChips").addEventListener("click", (e) => { const chip = e.target.closest(".chip"); if (!chip) return; selectedNoteSubject = chip.dataset.sub; document.querySelectorAll("#notesSubjectChips .chip").forEach((c) => c.classList.remove("active")); chip.classList.add("active"); document.getElementById("pdfReaderPanel").style.display = "none"; loadAndRenderNotes(); });
+    document.getElementById("subjectPdfList").addEventListener("click", (e) => { const btn = e.target.closest(".view-pdf-btn"); if (!btn) return; const item = (onlineNotesBySubject[selectedNoteSubject] || [])[Number(btn.dataset.idx)]; if (!item) return; const dlName = (item.title.toLowerCase().replace(/[^a-z0-9]+/g, "-") || "notes") + ".pdf"; openPdfReader(item.title, item.pdf_url, dlName); });
+    document.getElementById("closePdfReaderBtn").addEventListener("click", () => { document.getElementById("pdfReaderPanel").style.display = "none"; document.getElementById("readerPdfFrame").src = ""; });
+    document.getElementById("loadAdminBtn").addEventListener("click", loadAdminOverview);
+    document.getElementById("admAddNoteBtn").addEventListener("click", async () => {
+      const key = document.getElementById("adminKeyInput").value.trim(), subject = document.getElementById("admNoteSubject").value, title = document.getElementById("admNoteTitle").value.trim(), pdf_url = document.getElementById("admNoteUrl").value.trim(), msg = document.getElementById("adminMsg");
+      try { await apiFetch("/api/admin/notes", { method: "POST", headers: { "X-Admin-Key": key }, body: JSON.stringify({ subject, title, pdf_url }) }); document.getElementById("admNoteTitle").value = ""; document.getElementById("admNoteUrl").value = ""; msg.className = "msg show ok"; msg.textContent = `Added PDF note under ${subject}.`; loadAdminOverview(); } catch (e) { msg.className = "msg show err"; msg.textContent = e.message; }
+    });
+    document.getElementById("admNotesList").addEventListener("click", async (e) => {
+      const del = e.target.closest(".adm-del-note"); if (!del) return; const key = document.getElementById("adminKeyInput").value.trim();
+      try { await apiFetch(`/api/admin/notes/${del.dataset.id}`, { method: "DELETE", headers: { "X-Admin-Key": key } }); loadAdminOverview(); } catch (e) { const msg = document.getElementById("adminMsg"); msg.className = "msg show err"; msg.textContent = e.message; }
+    });
+
+    setApiBase(apiBaseUrl);
+    updateAccountUi();
+    renderPyq();
+  </script>
+</body>
+</html>
