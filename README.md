@@ -1,1 +1,0 @@
-# seba-hslc-voice-pyq
