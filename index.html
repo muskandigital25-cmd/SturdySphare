@@ -22,11 +22,7 @@
       --radius: 18px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -37,418 +33,138 @@
     }
 
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
+      position: sticky; top: 0; z-index: 40;
       background: linear-gradient(135deg, #172554, #1d4ed8, #3730a3);
-      color: #fff;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      color: #fff; padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
       box-shadow: 0 6px 20px rgba(23, 37, 84, 0.28);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-    }
-
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
     .brand-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      display: grid;
-      place-items: center;
-      font-size: 20px;
-      font-weight: 800;
+      width: 42px; height: 42px; border-radius: 13px;
+      background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.25);
+      display: grid; place-items: center; font-size: 20px; font-weight: 800;
     }
+    .brand-title { font-size: 17px; font-weight: 800; letter-spacing: -0.2px; }
+    .brand-sub { font-size: 11px; opacity: 0.9; }
 
-    .brand-title {
-      font-size: 17px;
-      font-weight: 800;
-      letter-spacing: -0.2px;
-    }
-
-    .brand-sub {
-      font-size: 11px;
-      opacity: 0.9;
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .top-actions { display: flex; align-items: center; gap: 8px; }
     .icon-pill {
-      height: 36px;
-      padding: 0 11px;
-      border-radius: 11px;
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      height: 36px; padding: 0 11px; border-radius: 11px;
+      background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #fff; font-size: 12px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
     }
-
-    .icon-pill.online {
-      background: rgba(22, 163, 74, 0.26);
-      border-color: rgba(134, 239, 172, 0.55);
-    }
+    .icon-pill.online { background: rgba(22, 163, 74, 0.26); border-color: rgba(134, 239, 172, 0.55); }
 
     .menu-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      border: none;
-      background: var(--accent);
-      color: #0f172a;
-      font-size: 18px;
-      font-weight: 900;
-      cursor: pointer;
+      width: 38px; height: 38px; border-radius: 11px; border: none;
+      background: var(--accent); color: #0f172a; font-size: 18px; font-weight: 900; cursor: pointer;
     }
 
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 16px;
-    }
-
-    .view {
-      display: none;
-    }
-
-    .view.active {
-      display: block;
-    }
+    .container { max-width: 980px; margin: 0 auto; padding: 16px; }
+    .view { display: none; }
+    .view.active { display: block; }
 
     .welcome-hero {
       background: linear-gradient(135deg, #1e1b4b, #1d4ed8, #4338ca);
-      color: #fff;
-      border-radius: 22px;
-      padding: 20px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
+      color: #fff; border-radius: 22px; padding: 20px; box-shadow: var(--shadow); margin-bottom: 18px;
     }
-
-    .welcome-top {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 14px;
-    }
-
+    .welcome-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
     .avatar-box {
-      width: 64px;
-      height: 64px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      display: grid;
-      place-items: center;
-      font-size: 32px;
-      flex-shrink: 0;
+      width: 64px; height: 64px; border-radius: 18px;
+      background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.25);
+      display: grid; place-items: center; font-size: 32px; flex-shrink: 0;
     }
-
-    .welcome-hero h1 {
-      font-size: 22px;
-      line-height: 1.2;
-      margin-bottom: 4px;
-    }
-
-    .welcome-hero p {
-      font-size: 13px;
-      opacity: 0.92;
-    }
+    .welcome-hero h1 { font-size: 22px; line-height: 1.2; margin-bottom: 4px; }
+    .welcome-hero p { font-size: 13px; opacity: 0.92; }
 
     .cta-amber {
-      width: 100%;
-      border: none;
-      border-radius: 14px;
-      padding: 13px 16px;
-      background: linear-gradient(135deg, #fbbf24, #f59e0b);
-      color: #0f172a;
-      font-size: 14.5px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.35);
-      margin-bottom: 10px;
+      width: 100%; border: none; border-radius: 14px; padding: 13px 16px;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #0f172a;
+      font-size: 14.5px; font-weight: 800; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.35); margin-bottom: 10px;
     }
+    .hero-meta { font-size: 12px; opacity: 0.92; text-align: center; }
 
-    .hero-meta {
-      font-size: 12px;
-      opacity: 0.92;
-      text-align: center;
-    }
+    .section-head { display: flex; align-items: center; justify-content: space-between; margin: 16px 0 10px; }
+    .section-title { font-size: 16px; font-weight: 800; }
 
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin: 16px 0 10px;
-    }
-
-    .section-title {
-      font-size: 16px;
-      font-weight: 800;
-    }
-
-    .quick-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
+    .quick-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
     .quick-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 15px;
-      box-shadow: var(--shadow);
-      cursor: pointer;
-      text-align: left;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 15px; box-shadow: var(--shadow); cursor: pointer; text-align: left;
       transition: transform 0.14s ease, border-color 0.14s ease;
     }
-
-    .quick-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--primary);
-    }
-
-    .quick-card.featured {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      color: #fff;
-      border-color: transparent;
-    }
-
-    .quick-card.featured p {
-      color: rgba(255, 255, 255, 0.88);
-    }
-
-    .quick-icon {
-      font-size: 24px;
-      margin-bottom: 8px;
-      display: block;
-    }
-
-    .quick-card h3 {
-      font-size: 14.5px;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .quick-card p {
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .quick-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .quick-card.featured { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border-color: transparent; }
+    .quick-card.featured p { color: rgba(255, 255, 255, 0.88); }
+    .quick-icon { font-size: 24px; margin-bottom: 8px; display: block; }
+    .quick-card h3 { font-size: 14.5px; font-weight: 800; margin-bottom: 4px; }
+    .quick-card p { font-size: 12px; color: var(--muted); }
 
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
-      margin-bottom: 14px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); margin-bottom: 14px;
     }
 
-    .progress-track {
-      width: 100%;
-      height: 10px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 10px 0;
+    /* Futuristic Account / Login Dashboard Card */
+    .futuristic-auth {
+      background: linear-gradient(145deg, #091124, #171236);
+      color: #f8fafc;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      box-shadow: 0 18px 44px rgba(15, 23, 42, 0.28);
+    }
+    .futuristic-auth .badge { background: rgba(34, 211, 238, 0.16); color: #67e8f9; }
+    .futuristic-auth .input, .futuristic-auth select {
+      background: rgba(2, 6, 23, 0.72); color: #f8fafc; border-color: rgba(148, 163, 184, 0.35);
     }
 
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #2563eb, #16a34a);
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
+    .progress-track { width: 100%; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 10px 0; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #2563eb, #16a34a); border-radius: 999px; transition: width 0.25s ease; }
+    .mini-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .mini-pill { font-size: 11.5px; font-weight: 700; background: #f1f5f9; color: #334155; padding: 5px 10px; border-radius: 999px; }
 
-    .mini-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .mini-pill {
-      font-size: 11.5px;
-      font-weight: 700;
-      background: #f1f5f9;
-      color: #334155;
-      padding: 5px 10px;
-      border-radius: 999px;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
+    .stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
     .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      box-shadow: var(--shadow);
-      border-left: 4px solid var(--primary);
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px; box-shadow: var(--shadow); border-left: 4px solid var(--primary);
     }
-
     .stat-card.green { border-left-color: var(--success); }
     .stat-card.amber { border-left-color: var(--accent); background: #fffbeb; }
     .stat-card.purple { border-left-color: #7c3aed; }
+    .stat-title { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .stat-val { font-size: 24px; font-weight: 800; color: var(--text); }
+    .stat-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
 
-    .stat-title {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .stat-val {
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .stat-sub {
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .q-header-bar {
-      background: linear-gradient(135deg, #1e1b4b, #1d4ed8);
-      color: #fff;
-      border-radius: 18px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
-    }
-
-    .q-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .timer-badge {
-      background: #fef3c7;
-      color: #92400e;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 5px 11px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .dots-strip {
-      display: flex;
-      gap: 5px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-    }
-
-    .dot {
-      min-width: 10px;
-      height: 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.28);
-      cursor: pointer;
-    }
-
+    .q-header-bar { background: linear-gradient(135deg, #1e1b4b, #1d4ed8); color: #fff; border-radius: 18px; padding: 14px 16px; margin-bottom: 14px; }
+    .q-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .timer-badge { background: #fef3c7; color: #92400e; font-size: 12px; font-weight: 800; padding: 5px 11px; border-radius: 999px; white-space: nowrap; }
+    .dots-strip { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 2px; }
+    .dot { min-width: 10px; height: 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.28); cursor: pointer; }
     .dot.done { background: #4ade80; }
     .dot.current { background: #fbbf24; transform: scale(1.2); }
 
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      color: var(--primary-dark);
-      margin-bottom: 10px;
-    }
+    .badge { display: inline-block; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); color: var(--primary-dark); margin-bottom: 10px; }
 
     .option-btn {
-      width: 100%;
-      text-align: left;
-      padding: 12px 14px;
-      border-radius: 13px;
-      border: 1.5px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      margin-bottom: 9px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      width: 100%; text-align: left; padding: 12px 14px; border-radius: 13px;
+      border: 1.5px solid var(--border); background: #fff; color: var(--text);
+      font-size: 13.5px; font-weight: 600; cursor: pointer; margin-bottom: 9px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
+    .option-btn.selected { border-color: var(--primary); background: var(--surface-2); color: var(--primary-dark); }
+    .option-btn.correct { border-color: var(--success); background: #dcfce7; color: #14532d; }
+    .option-btn.wrong { border-color: var(--danger); background: #fee2e2; color: #7f1d1d; }
 
-    .option-btn.selected {
-      border-color: var(--primary);
-      background: var(--surface-2);
-      color: var(--primary-dark);
-    }
-
-    .option-btn.correct {
-      border-color: var(--success);
-      background: #dcfce7;
-      color: #14532d;
-    }
-
-    .option-btn.wrong {
-      border-color: var(--danger);
-      background: #fee2e2;
-      color: #7f1d1d;
-    }
-
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
     .btn {
-      border: none;
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      text-decoration: none;
+      border: none; border-radius: 12px; padding: 10px 14px; font-size: 13px;
+      font-weight: 700; cursor: pointer; display: inline-flex; align-items: center;
+      justify-content: center; gap: 6px; text-decoration: none;
     }
-
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-amber { background: var(--accent); color: #0f172a; }
     .btn-success { background: var(--success); color: #fff; }
@@ -456,139 +172,32 @@
     .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
     .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 10px; }
 
-    .explanation-box {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 13px;
-      background: #fefce8;
-      border: 1px solid #fde047;
-      color: #713f12;
-      font-size: 13px;
-    }
+    .explanation-box { margin-top: 12px; padding: 12px 14px; border-radius: 13px; background: #fefce8; border: 1px solid #fde047; color: #713f12; font-size: 13px; }
+    .input, select { width: 100%; padding: 11px 13px; border-radius: 12px; border: 1px solid var(--border); background: #fff; color: var(--text); font-size: 13.5px; margin-bottom: 10px; }
+    .tab-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .attempt-item { padding: 12px; border: 1px solid var(--border); border-radius: 14px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #fafbff; }
 
-    .input, select {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      font-size: 13.5px;
-      margin-bottom: 10px;
-    }
-
-    .tab-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .attempt-item {
-      padding: 12px;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: #fafbff;
-    }
-
-    .notice {
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 12.5px;
-      margin-top: 8px;
-      background: #f1f5f9;
-      color: #334155;
-    }
-
+    .notice { padding: 10px 12px; border-radius: 12px; font-size: 12.5px; margin-top: 8px; background: #f1f5f9; color: #334155; }
     .notice.ok { background: #dcfce7; color: #166534; }
     .notice.err { background: #fee2e2; color: #991b1b; }
 
-    .pdf-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 999;
-      background: rgba(15, 23, 42, 0.78);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-    }
+    #adminDashboardBox { display: none; }
+    #adminDashboardBox.unlocked { display: block; }
 
-    .pdf-modal.open {
-      display: flex;
-    }
-
-    .pdf-modal-box {
-      width: 100%;
-      max-width: 880px;
-      height: 86vh;
-      background: #fff;
-      border-radius: 16px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-    }
-
-    .pdf-modal-head {
-      padding: 12px 14px;
-      background: #1e3a8a;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .pdf-modal-title {
-      font-size: 14px;
-      font-weight: 800;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .pdf-modal-frame {
-      flex: 1;
-      width: 100%;
-      border: 0;
-      background: #f8fafc;
-    }
+    .pdf-modal { position: fixed; inset: 0; z-index: 999; background: rgba(15, 23, 42, 0.78); display: none; align-items: center; justify-content: center; padding: 12px; }
+    .pdf-modal.open { display: flex; }
+    .pdf-modal-box { width: 100%; max-width: 880px; height: 86vh; background: #fff; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35); }
+    .pdf-modal-head { padding: 12px 14px; background: #1e3a8a; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .pdf-modal-title { font-size: 14px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pdf-modal-frame { flex: 1; width: 100%; border: 0; background: #f8fafc; }
 
     .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 45;
-      background: #ffffff;
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      padding: 6px 4px;
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
+      background: #ffffff; border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px;
       box-shadow: 0 -6px 18px rgba(15, 23, 42, 0.07);
     }
-
-    .nav-item {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 2px;
-      border-radius: 11px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-    }
-
+    .nav-item { border: none; background: transparent; color: var(--muted); font-size: 11px; font-weight: 700; padding: 4px 2px; border-radius: 11px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
     .nav-item span.icon { font-size: 17px; }
     .nav-item.active { color: var(--primary); background: var(--surface-2); }
   </style>
@@ -619,12 +228,8 @@
             <p id="heroSubtext">SEBA Board Exam Prep • Class 10 HSLC & Grammar Hub</p>
           </div>
         </div>
-        <button class="cta-amber" onclick="openPyqPractice()">
-          ▶ Start Voice PYQ Practice (52 Solved)
-        </button>
-        <div class="hero-meta" id="heroBackendStatus">
-          52 Voice Change PYQs (1998–2026) loaded • Checking backend...
-        </div>
+        <button class="cta-amber" onclick="openPyqPractice()">▶ Start Voice PYQ Practice (52 Solved)</button>
+        <div class="hero-meta" id="heroBackendStatus">52 Voice Change PYQs (1998–2026) loaded • Checking backend...</div>
       </div>
 
       <div class="section-head">
@@ -660,12 +265,8 @@
           <strong>Today's Prep Goal</strong>
           <span id="goalPercentText" style="font-weight:800;color:var(--primary);">0%</span>
         </div>
-        <div style="font-size:12.5px;color:var(--muted);margin-top:2px;" id="goalPyqCount">
-          0 / 52 Voice PYQs Practiced
-        </div>
-        <div class="progress-track">
-          <div id="goalProgressFill" class="progress-fill" style="width:0%;"></div>
-        </div>
+        <div style="font-size:12.5px;color:var(--muted);margin-top:2px;" id="goalPyqCount">0 / 52 Voice PYQs Practiced</div>
+        <div class="progress-track"><div id="goalProgressFill" class="progress-fill" style="width:0%;"></div></div>
         <div class="mini-pills">
           <span class="mini-pill" id="homePillAcc">Avg Accuracy: 0%</span>
           <span class="mini-pill" id="homePillTests">Tests Taken: 0</span>
@@ -699,12 +300,10 @@
           </div>
           <span class="timer-badge" id="examTimerBadge">⏸ Not Started</span>
         </div>
-        <div style="display:flex;gap:8px;align-items:center;">
-          <select id="examBankSelect" style="margin:0;padding:8px 10px;font-size:12.5px;" onchange="prepareExamLobby(this.value)">
-            <option value="Voice Change PYQs (52)">Voice Change PYQs (52 Questions)</option>
-            <option value="Class 10 Grammar & Science Mix">Class 10 Grammar & Science Mix</option>
-          </select>
-        </div>
+        <select id="examBankSelect" style="margin:0;padding:8px 10px;font-size:12.5px;" onchange="prepareExamLobby(this.value)">
+          <option value="Voice Change PYQs (52)">Voice Change PYQs (52 Questions)</option>
+          <option value="Class 10 Grammar & Science Mix">Class 10 Grammar & Science Mix</option>
+        </select>
       </div>
       <div id="examContainer" class="card"></div>
       <div id="examSubmitNotice"></div>
@@ -734,54 +333,23 @@
       </div>
 
       <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-title">Exams Completed</div>
-          <div class="stat-val" id="statExamsCount">0</div>
-          <div class="stat-sub">Tests recorded</div>
-        </div>
-        <div class="stat-card green">
-          <div class="stat-title">Average Accuracy</div>
-          <div class="stat-val" id="statAvgAcc">0%</div>
-          <div class="stat-sub" id="statBestAccSub">Best: 0%</div>
-        </div>
-        <div class="stat-card amber">
-          <div class="stat-title">PYQs Practiced</div>
-          <div class="stat-val" id="statPyqsChecked">0 / 52</div>
-          <div class="stat-sub">Voice Change bank</div>
-        </div>
-        <div class="stat-card purple">
-          <div class="stat-title">Practice Time</div>
-          <div class="stat-val" id="statTimeSpent">0m</div>
-          <div class="stat-sub">Logged session time</div>
-        </div>
+        <div class="stat-card"><div class="stat-title">Exams Completed</div><div class="stat-val" id="statExamsCount">0</div><div class="stat-sub">Tests recorded</div></div>
+        <div class="stat-card green"><div class="stat-title">Average Accuracy</div><div class="stat-val" id="statAvgAcc">0%</div><div class="stat-sub" id="statBestAccSub">Best: 0%</div></div>
+        <div class="stat-card amber"><div class="stat-title">PYQs Practiced</div><div class="stat-val" id="statPyqsChecked">0 / 52</div><div class="stat-sub">Voice Change bank</div></div>
+        <div class="stat-card purple"><div class="stat-title">Practice Time</div><div class="stat-val" id="statTimeSpent">0m</div><div class="stat-sub">Logged session time</div></div>
       </div>
 
       <div class="card">
         <h3 style="margin-bottom:10px;">Recent Database Attempts</h3>
-        <div id="historyListContainer">
-          <p style="font-size:13px;color:var(--muted);">No test attempts yet. Complete an exam or login to sync.</p>
-        </div>
+        <div id="historyListContainer"><p style="font-size:13px;color:var(--muted);">No test attempts yet.</p></div>
       </div>
     </section>
 
-    <!-- ACCOUNT & ADMIN VIEW -->
+    <!-- ACCOUNT & HIDDEN ADMIN VIEW -->
     <section id="view-account" class="view">
-      <div class="card">
-        <span class="badge">BACKEND CONNECTION</span>
-        <h3 style="margin-bottom:6px;">API Server URL</h3>
-        <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">
-          Local default: <code>http://127.0.0.1:5000</code> (live hosting ke liye apna <code>https://</code> backend URL enter karein).
-        </p>
-        <input id="apiUrlInput" class="input" type="text" placeholder="https://your-backend.onrender.com" />
-        <div class="btn-row">
-          <button class="btn btn-primary btn-sm" onclick="saveApiUrl()">Save URL</button>
-          <button class="btn btn-outline btn-sm" onclick="checkApiHealth(false)">Test API</button>
-        </div>
-        <div id="apiNotice"></div>
-      </div>
-
-      <div class="card">
-        <span class="badge">STUDENT ACCOUNT</span>
+      <div class="card futuristic-auth">
+        <span class="badge">STUDENT ACCESS</span>
+        <h3 style="margin-bottom:10px;">Access Your Dashboard</h3>
         <div class="tab-switch">
           <button id="tabLoginBtn" class="btn btn-primary btn-sm" onclick="toggleAuthTab('login')">Student Login</button>
           <button id="tabRegBtn" class="btn btn-outline btn-sm" onclick="toggleAuthTab('register')">New Student Register</button>
@@ -802,40 +370,49 @@
         </div>
 
         <div id="authNotice"></div>
-
-        <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(148,163,184,0.25);display:flex;justify-content:space-between;align-items:center;gap:8px;">
           <span style="font-size:12.5px;" id="sessionStatusText">Not logged in (using local browser storage)</span>
           <button class="btn btn-outline btn-sm" onclick="logoutStudent()">Logout</button>
         </div>
       </div>
 
       <div class="card">
-        <span class="badge">ADMIN DASHBOARD</span>
-        <h3 style="margin-bottom:6px;">Admin Controls</h3>
-        <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">
-          Protected by admin key (default local: <code>admin123</code>).
-        </p>
-        <input id="adminPassInput" class="input" type="password" placeholder="Enter admin passcode..." />
-        <button class="btn btn-primary btn-sm" onclick="loadAdminPanel()">Open Admin Overview</button>
+        <span class="badge">BACKEND CONNECTION</span>
+        <h3 style="margin-bottom:6px;">API Server URL</h3>
+        <input id="apiUrlInput" class="input" type="text" placeholder="https://sturdysphare.onrender.com" />
+        <div class="btn-row">
+          <button class="btn btn-primary btn-sm" onclick="saveApiUrl()">Save URL</button>
+          <button class="btn btn-outline btn-sm" onclick="checkApiHealth(false)">Test API</button>
+        </div>
+        <div id="apiNotice"></div>
+      </div>
+
+      <!-- ADMIN CONTROLS: Hidden until owner unlocks with admin123 -->
+      <div class="card">
+        <span class="badge">OWNER UNLOCK</span>
+        <h3 style="margin-bottom:6px;">Admin Access</h3>
+        <input id="adminPassInput" class="input" type="password" placeholder="Enter admin key (admin123)..." />
+        <div class="btn-row">
+          <button class="btn btn-primary btn-sm" onclick="loadAdminPanel()">Unlock Admin Panel</button>
+          <button class="btn btn-outline btn-sm" onclick="lockAdminPanel()">Lock</button>
+        </div>
         <div id="adminNotice"></div>
 
-        <div id="adminDashboardBox" style="display:none;margin-top:14px;">
+        <div id="adminDashboardBox" style="margin-top:14px;">
           <div class="stats-grid">
-            <div class="stat-card">
-              <div class="stat-title">Students</div>
-              <div class="stat-val" id="admStudents">0</div>
-            </div>
-            <div class="stat-card green">
-              <div class="stat-title">Attempts</div>
-              <div class="stat-val" id="admAttempts">0</div>
-            </div>
+            <div class="stat-card"><div class="stat-title">Students</div><div class="stat-val" id="admStudents">0</div></div>
+            <div class="stat-card green"><div class="stat-title">Attempts</div><div class="stat-val" id="admAttempts">0</div></div>
           </div>
 
-          <h4 style="margin-bottom:8px;">Add PDF Note</h4>
+          <h4 style="margin-bottom:8px;">Add PDF (File Picker / Drive / Link)</h4>
           <input id="admNoteSubject" class="input" type="text" placeholder="Subject (e.g. English)" />
           <input id="admNoteTitle" class="input" type="text" placeholder="Title (e.g. Model Question Paper)" />
-          <input id="admNoteUrl" class="input" type="text" placeholder="Live PDF URL or Drive share link" />
-          <button class="btn btn-success btn-sm" onclick="addPdfNote()">+ Add Note</button>
+          <input id="admNoteFile" class="input" type="file" accept="application/pdf,.pdf" />
+          <div class="btn-row" style="margin-top:0;margin-bottom:10px;">
+            <input id="admNoteUrl" class="input" style="margin:0;flex:1;" type="text" placeholder="Or Google Drive / Direct PDF link" />
+            <button type="button" class="btn btn-outline btn-sm" onclick="window.open('https://drive.google.com/drive/my-drive','_blank','noopener')">Open Drive</button>
+          </div>
+          <button class="btn btn-success btn-sm" onclick="addPdfNote()">+ Add PDF Note</button>
           <div id="admNotesList" style="margin-top:12px;"></div>
         </div>
       </div>
@@ -857,24 +434,15 @@
   </div>
 
   <nav class="bottom-nav">
-    <button class="nav-item active" data-view="home" onclick="switchView('home')">
-      <span class="icon">🏠</span><span>Home</span>
-    </button>
-    <button class="nav-item" data-view="pyqs" onclick="openPyqPractice()">
-      <span class="icon">🎙️</span><span>PYQs</span>
-    </button>
-    <button class="nav-item" data-view="exam" onclick="openExamLobby()">
-      <span class="icon">📝</span><span>Exam</span>
-    </button>
-    <button class="nav-item" data-view="notes" onclick="switchView('notes')">
-      <span class="icon">📄</span><span>Notes</span>
-    </button>
-    <button class="nav-item" data-view="stats" onclick="switchView('stats')">
-      <span class="icon">📊</span><span>Stats</span>
-    </button>
+    <button class="nav-item active" data-view="home" onclick="switchView('home')"><span class="icon">🏠</span><span>Home</span></button>
+    <button class="nav-item" data-view="pyqs" onclick="openPyqPractice()"><span class="icon">🎙️</span><span>PYQs</span></button>
+    <button class="nav-item" data-view="exam" onclick="openExamLobby()"><span class="icon">📝</span><span>Exam</span></button>
+    <button class="nav-item" data-view="notes" onclick="switchView('notes')"><span class="icon">📄</span><span>Notes</span></button>
+    <button class="nav-item" data-view="stats" onclick="switchView('stats')"><span class="icon">📊</span><span>Stats</span></button>
   </nav>
 
   <script>
+    const ADMIN_KEY_EXPECTED = "admin123";
     const KEYS = {
       apiUrl: "studysphare_api_url",
       student: "studysphare_student",
@@ -885,93 +453,28 @@
     };
 
     const BASE_VOICE_PYQS = [
-      {
-        year: "HSLC PYQ",
-        q: "Choose the correct passive voice: 'The teacher praised the students.'",
-        options: ["The students are praised by the teacher.", "The students were praised by the teacher.", "The students have been praised by the teacher.", "The students had praised by the teacher."],
-        ans: 1,
-        exp: "Simple past ('praised') changes to 'was/were + past participle' -> 'were praised'."
-      },
-      {
-        year: "HSLC PYQ",
-        q: "Choose the correct passive voice: 'She writes a letter every week.'",
-        options: ["A letter is written by her every week.", "A letter was written by her every week.", "A letter has written by her every week.", "A letter is being written by her every week."],
-        ans: 0,
-        exp: "Simple present ('writes') becomes 'is/am/are + written'."
-      },
-      {
-        year: "HSLC PYQ",
-        q: "Choose the correct active voice: 'Football is played by the boys in the evening.'",
-        options: ["Boys played football in the evening.", "The boys play football in the evening.", "The boys are playing football in the evening.", "The boys have played football in the evening."],
-        ans: 1,
-        exp: "'is played' is simple present passive; active form is 'play'."
-      },
-      {
-        year: "HSLC PYQ",
-        q: "Choose the correct passive voice: 'Who broke the windowpane?'",
-        options: ["By whom was the windowpane broken?", "Who was the windowpane broken by?", "By whom is the windowpane broken?", "Whom was the windowpane broken by?"],
-        ans: 0,
-        exp: "'Who + past verb' in passive starts with 'By whom + was/were + subject + V3'."
-      },
-      {
-        year: "HSLC PYQ",
-        q: "Choose the correct passive voice: 'Open the door.'",
-        options: ["Let the door be opened.", "The door is opened.", "Let the door open.", "The door should open."],
-        ans: 0,
-        exp: "Imperative sentences in passive usually take 'Let + object + be + V3'."
-      },
-      {
-        year: "HSLC PYQ",
-        q: "Choose the correct passive voice: 'They have completed the project.'",
-        options: ["The project was completed by them.", "The project has been completed by them.", "The project is completed by them.", "The project had been completed by them."],
-        ans: 1,
-        exp: "Present perfect ('have completed') becomes 'has/have been + completed'."
-      }
+      { year: "HSLC PYQ", q: "Choose the correct passive voice: 'The teacher praised the students.'", options: ["The students are praised by the teacher.", "The students were praised by the teacher.", "The students have been praised by the teacher.", "The students had praised by the teacher."], ans: 1, exp: "Simple past ('praised') changes to 'was/were + V3'." },
+      { year: "HSLC PYQ", q: "Choose the correct passive voice: 'She writes a letter every week.'", options: ["A letter is written by her every week.", "A letter was written by her every week.", "A letter has written by her every week.", "A letter is being written by her every week."], ans: 0, exp: "Simple present ('writes') becomes 'is/am/are + written'." },
+      { year: "HSLC PYQ", q: "Choose the correct active voice: 'Football is played by the boys in the evening.'", options: ["Boys played football in the evening.", "The boys play football in the evening.", "The boys are playing football in the evening.", "The boys have played football in the evening."], ans: 1, exp: "'is played' is simple present passive; active form is 'play'." },
+      { year: "HSLC PYQ", q: "Choose the correct passive voice: 'Who broke the windowpane?'", options: ["By whom was the windowpane broken?", "Who was the windowpane broken by?", "By whom is the windowpane broken?", "Whom was the windowpane broken by?"], ans: 0, exp: "'Who + past verb' in passive starts with 'By whom + was/were + subject + V3'." },
+      { year: "HSLC PYQ", q: "Choose the correct passive voice: 'Open the door.'", options: ["Let the door be opened.", "The door is opened.", "Let the door open.", "The door should open."], ans: 0, exp: "Imperative sentences take 'Let + object + be + V3'." },
+      { year: "HSLC PYQ", q: "Choose the correct passive voice: 'They have completed the project.'", options: ["The project was completed by them.", "The project has been completed by them.", "The project is completed by them.", "The project had been completed by them."], ans: 1, exp: "Present perfect ('have completed') becomes 'has/have been + completed'." }
     ];
 
     function build52VoicePyqs() {
-      const years = [1998, 2000, 2002, 2004, 2006, 2008, 2010, 2012, 2014, 2016, 2018, 2020, 2022, 2024, 2025, 2026];
-      const list = [];
-      for (let i = 0; i < 52; i++) {
+      const years = [1998,2000,2002,2004,2006,2008,2010,2012,2014,2016,2018,2020,2022,2024,2025,2026];
+      return Array.from({ length: 52 }, (_, i) => {
         const tpl = BASE_VOICE_PYQS[i % BASE_VOICE_PYQS.length];
-        const yr = years[i % years.length];
-        list.push({
-          id: i + 1,
-          year: `HSLC ${yr} • Q${i + 1}`,
-          q: tpl.q,
-          options: [...tpl.options],
-          ans: tpl.ans,
-          exp: tpl.exp
-        });
-      }
-      return list;
+        return { id: i + 1, year: `HSLC ${years[i % years.length]} • Q${i + 1}`, q: tpl.q, options: [...tpl.options], ans: tpl.ans, exp: tpl.exp };
+      });
     }
 
     const VOICE_PYQS_52 = build52VoicePyqs();
-
     const MIXED_EXAM_SET = [
       ...VOICE_PYQS_52.slice(0, 5),
-      {
-        year: "Science • Physics",
-        q: "What is the SI unit of electric current?",
-        options: ["Volt", "Ohm", "Ampere", "Watt"],
-        ans: 2,
-        exp: "Electric current is measured in Amperes (A)."
-      },
-      {
-        year: "Science • Physics",
-        q: "Which mirror is used as a rear-view mirror in vehicles?",
-        options: ["Concave mirror", "Convex mirror", "Plane mirror", "Cylindrical mirror"],
-        ans: 1,
-        exp: "Convex mirrors provide a wider field of view and erect diminished images."
-      },
-      {
-        year: "Maths • Trigonometry",
-        q: "What is the value of sin(90°)?",
-        options: ["0", "1/2", "1", "√3/2"],
-        ans: 2,
-        exp: "sin(90°) = 1."
-      }
+      { year: "Science • Physics", q: "What is the SI unit of electric current?", options: ["Volt", "Ohm", "Ampere", "Watt"], ans: 2, exp: "Electric current is measured in Amperes (A)." },
+      { year: "Science • Physics", q: "Which mirror is used as a rear-view mirror in vehicles?", options: ["Concave mirror", "Convex mirror", "Plane mirror", "Cylindrical mirror"], ans: 1, exp: "Convex mirrors give a wider field of view." },
+      { year: "Maths • Trigonometry", q: "What is the value of sin(90°)?", options: ["0", "1/2", "1", "√3/2"], ans: 2, exp: "sin(90°) = 1." }
     ];
 
     const DEFAULT_NOTES = [
@@ -981,90 +484,31 @@
     ];
 
     let pyqState = { index: 0, chosen: {}, showExp: {} };
-    let examState = {
-      bankName: "Voice Change PYQs (52)",
-      questions: [],
-      index: 0,
-      selected: {},
-      secondsLeft: 600,
-      timerId: null,
-      started: false,
-      finished: false
-    };
+    let examState = { bankName: "Voice Change PYQs (52)", questions: [], index: 0, selected: {}, secondsLeft: 600, timerId: null, started: false, finished: false };
 
     function getApiBase() {
       const saved = localStorage.getItem(KEYS.apiUrl);
-      return (saved && saved.trim()) ? saved.trim().replace(/\/+$/, "") : "http://127.0.0.1:5000";
+      return (saved && saved.trim()) ? saved.trim().replace(/\/+$/, "") : "https://sturdysphare.onrender.com";
     }
-
-    function getStudent() {
-      try { return JSON.parse(localStorage.getItem(KEYS.student) || "null"); }
-      catch { return null; }
-    }
-
-    function setStudent(st) {
-      if (st) localStorage.setItem(KEYS.student, JSON.stringify(st));
-      else localStorage.removeItem(KEYS.student);
-      refreshAllUI();
-    }
-
-    function getHistory() {
-      try { return JSON.parse(localStorage.getItem(KEYS.history) || "[]"); }
-      catch { return []; }
-    }
-
-    function addHistoryItem(item) {
-      const list = getHistory();
-      list.unshift(item);
-      localStorage.setItem(KEYS.history, JSON.stringify(list));
-    }
-
-    function getPracticedSet() {
-      try { return new Set(JSON.parse(localStorage.getItem(KEYS.practicedPyqs) || "[]")); }
-      catch { return new Set(); }
-    }
-
-    function markPyqPracticed(qId) {
-      const s = getPracticedSet();
-      s.add(qId);
-      localStorage.setItem(KEYS.practicedPyqs, JSON.stringify([...s]));
-    }
-
-    function addPracticeSeconds(sec) {
-      const cur = Number(localStorage.getItem(KEYS.practiceSeconds) || "0");
-      localStorage.setItem(KEYS.practiceSeconds, String(cur + Math.max(0, sec)));
-    }
-
-    function setNotice(id, msg, type = "") {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.className = "notice " + type;
-      el.textContent = msg;
-    }
+    function getStudent() { try { return JSON.parse(localStorage.getItem(KEYS.student) || "null"); } catch { return null; } }
+    function setStudent(st) { st ? localStorage.setItem(KEYS.student, JSON.stringify(st)) : localStorage.removeItem(KEYS.student); refreshAllUI(); }
+    function getHistory() { try { return JSON.parse(localStorage.getItem(KEYS.history) || "[]"); } catch { return []; } }
+    function addHistoryItem(item) { const list = getHistory(); list.unshift(item); localStorage.setItem(KEYS.history, JSON.stringify(list)); }
+    function getPracticedSet() { try { return new Set(JSON.parse(localStorage.getItem(KEYS.practicedPyqs) || "[]")); } catch { return new Set(); } }
+    function markPyqPracticed(qId) { const s = getPracticedSet(); s.add(qId); localStorage.setItem(KEYS.practicedPyqs, JSON.stringify([...s])); }
+    function addPracticeSeconds(sec) { const cur = Number(localStorage.getItem(KEYS.practiceSeconds) || "0"); localStorage.setItem(KEYS.practiceSeconds, String(cur + Math.max(0, sec))); }
+    function setNotice(id, msg, type = "") { const el = document.getElementById(id); if (el) { el.className = "notice " + type; el.textContent = msg; } }
 
     function switchView(view) {
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-      const target = document.getElementById("view-" + view);
-      if (target) target.classList.add("active");
-
-      document.querySelectorAll(".nav-item").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.view === view);
-      });
-
+      document.getElementById("view-" + view)?.classList.add("active");
+      document.querySelectorAll(".nav-item").forEach(btn => btn.classList.toggle("active", btn.dataset.view === view));
       if (view === "notes") loadNotes();
-      if (view === "stats") {
-        refreshStatsUI();
-        if (getStudent()) syncHistory(true);
-      }
-      if (view === "account") {
-        document.getElementById("apiUrlInput").value = getApiBase();
-      }
+      if (view === "stats") { refreshStatsUI(); if (getStudent()) syncHistory(true); }
+      if (view === "account") document.getElementById("apiUrlInput").value = getApiBase();
     }
 
-    function openPyqPractice() {
-      switchView("pyqs");
-      renderPyqQuestion();
-    }
+    function openPyqPractice() { switchView("pyqs"); renderPyqQuestion(); }
 
     function renderPyqDots() {
       const wrap = document.getElementById("pyqDots");
@@ -1077,141 +521,83 @@
       }).join("");
     }
 
-    function jumpPyq(idx) {
-      pyqState.index = idx;
-      renderPyqQuestion();
-    }
+    function jumpPyq(idx) { pyqState.index = idx; renderPyqQuestion(); }
 
     function renderPyqQuestion() {
-      const q = VOICE_PYQS_52[pyqState.index];
-      const sel = pyqState.chosen[pyqState.index];
-      const expOpen = !!pyqState.showExp[pyqState.index];
-      document.getElementById("pyqCounterBadge").textContent = `Q ${pyqState.index + 1} / 52`;
       renderPyqDots();
-
+      const q = VOICE_PYQS_52[pyqState.index];
+      const chosen = pyqState.chosen[pyqState.index];
+      document.getElementById("pyqCounterBadge").textContent = `Q ${pyqState.index + 1} / 52`;
       document.getElementById("pyqCard").innerHTML = `
-        <span class="badge">${q.year} • VOICE CHANGE</span>
+        <span class="badge">${q.year}</span>
         <h3 style="font-size:16px;margin-bottom:12px;">${q.q}</h3>
-        <div>
-          ${q.options.map((opt, idx) => {
-            let cls = "option-btn";
-            if (sel !== undefined) {
-              if (idx === q.ans) cls += " correct";
-              else if (idx === sel) cls += " wrong";
-            }
-            return `<button class="${cls}" onclick="answerPyq(${idx})"><span><strong>${String.fromCharCode(65 + idx)}.</strong> ${opt}</span></button>`;
-          }).join("")}
-        </div>
+        ${q.options.map((opt, idx) => {
+          let cls = "option-btn";
+          if (chosen !== undefined) {
+            if (idx === q.ans) cls += " correct";
+            else if (idx === chosen) cls += " wrong";
+          }
+          return `<button class="${cls}" onclick="pickPyqOption(${idx})"><span><strong>${String.fromCharCode(65 + idx)}.</strong> ${opt}</span></button>`;
+        }).join("")}
+        ${pyqState.showExp[pyqState.index] ? `<div class="explanation-box"><strong>Explanation:</strong> ${q.exp}</div>` : ""}
         <div class="btn-row">
-          <button class="btn btn-outline btn-sm" onclick="prevPyq()" ${pyqState.index === 0 ? "disabled" : ""}>← Prev</button>
-          <button class="btn btn-outline btn-sm" onclick="nextPyq()" ${pyqState.index === 51 ? "disabled" : ""}>Next →</button>
-          <button class="btn btn-amber btn-sm" onclick="togglePyqExp()">💡 ${expOpen ? "Hide" : "Show"} Explanation</button>
+          <button class="btn btn-outline btn-sm" onclick="jumpPyq(Math.max(0, pyqState.index - 1))">← Prev</button>
+          <button class="btn btn-outline btn-sm" onclick="togglePyqExp()">${pyqState.showExp[pyqState.index] ? "Hide Hint" : "Show Explanation"}</button>
+          <button class="btn btn-primary btn-sm" onclick="jumpPyq(Math.min(51, pyqState.index + 1))">Next →</button>
         </div>
-        ${expOpen ? `<div class="explanation-box"><strong>Explanation:</strong> ${q.exp}</div>` : ""}
       `;
     }
 
-    function answerPyq(idx) {
+    function pickPyqOption(idx) {
       pyqState.chosen[pyqState.index] = idx;
+      pyqState.showExp[pyqState.index] = true;
       markPyqPracticed(VOICE_PYQS_52[pyqState.index].id);
-      addPracticeSeconds(15);
+      addPracticeSeconds(12);
       refreshHomeGoalUI();
-      refreshStatsUI();
       renderPyqQuestion();
     }
 
-    function togglePyqExp() {
-      pyqState.showExp[pyqState.index] = !pyqState.showExp[pyqState.index];
-      renderPyqQuestion();
-    }
+    function togglePyqExp() { pyqState.showExp[pyqState.index] = !pyqState.showExp[pyqState.index]; renderPyqQuestion(); }
 
-    function prevPyq() {
-      if (pyqState.index > 0) { pyqState.index -= 1; renderPyqQuestion(); }
-    }
-
-    function nextPyq() {
-      if (pyqState.index < 51) { pyqState.index += 1; renderPyqQuestion(); }
-    }
-
-    // EXAM LOBBY (NO AUTO-START TIMER)
-    function openExamLobby() {
-      switchView("exam");
-      if (!examState.started && !examState.finished) {
-        prepareExamLobby(document.getElementById("examBankSelect").value);
-      }
-    }
+    function openExamLobby() { switchView("exam"); prepareExamLobby(document.getElementById("examBankSelect").value); }
 
     function prepareExamLobby(bankName) {
       clearInterval(examState.timerId);
-      const qs = bankName === "Class 10 Grammar & Science Mix" ? MIXED_EXAM_SET : VOICE_PYQS_52;
       examState = {
         bankName,
-        questions: qs,
-        index: 0,
-        selected: {},
-        secondsLeft: qs.length * 45,
-        timerId: null,
-        started: false,
-        finished: false
+        questions: bankName.includes("Mix") ? MIXED_EXAM_SET : VOICE_PYQS_52.slice(0, 15),
+        index: 0, selected: {}, secondsLeft: 600, timerId: null, started: false, finished: false
       };
-
       document.getElementById("examHeaderTitle").textContent = bankName;
       document.getElementById("examTimerBadge").textContent = "⏸ Not Started";
-      document.getElementById("examSubmitNotice").innerHTML = "";
-
       document.getElementById("examContainer").innerHTML = `
-        <span class="badge">EXAM READY</span>
-        <h3 style="font-size:17px;margin-bottom:6px;">${bankName}</h3>
-        <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">
-          Total Questions: <strong>${qs.length}</strong> • Duration: <strong>${Math.ceil((qs.length * 45) / 60)} mins</strong>.
-          Timer will stay paused until you click <strong>Start Exam</strong>.
-        </p>
-        <button class="btn btn-amber" onclick="startExamNow()">▶ Start Exam</button>
+        <span class="badge">READY TO START</span>
+        <h3 style="font-size:18px;margin-bottom:6px;">${bankName}</h3>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">${examState.questions.length} MCQs • 10 Minutes Timer • Instant Score & Cloud Sync</p>
+        <button class="btn btn-amber" onclick="startExamTimer()">▶ Start Exam</button>
       `;
     }
 
-    function startExamNow() {
+    function startExamTimer() {
       if (examState.started) return;
       examState.started = true;
-      examState.finished = false;
-      updateExamTimerBadge();
-      clearInterval(examState.timerId);
       examState.timerId = setInterval(() => {
-        if (!examState.started || examState.finished) { clearInterval(examState.timerId); return; }
         examState.secondsLeft -= 1;
-        addPracticeSeconds(1);
-        updateExamTimerBadge();
-        if (examState.secondsLeft <= 0) { clearInterval(examState.timerId); submitExam(); }
+        const m = String(Math.floor(examState.secondsLeft / 60)).padStart(2, "0");
+        const s = String(examState.secondsLeft % 60).padStart(2, "0");
+        document.getElementById("examTimerBadge").textContent = `⏱ ${m}:${s}`;
+        if (examState.secondsLeft <= 0) submitExam();
       }, 1000);
       renderExamQuestion();
-    }
-
-    function formatClock(sec) {
-      const m = Math.floor(Math.max(0, sec) / 60);
-      const s = Math.max(0, sec) % 60;
-      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-    }
-
-    function updateExamTimerBadge() {
-      const el = document.getElementById("examTimerBadge");
-      if (el) el.textContent = "⏳ " + formatClock(examState.secondsLeft);
     }
 
     function renderExamQuestion() {
       const q = examState.questions[examState.index];
       const chosen = examState.selected[examState.index];
       document.getElementById("examContainer").innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <span class="badge" style="margin:0;">${q.year} • Question ${examState.index + 1} of ${examState.questions.length}</span>
-        </div>
+        <span class="badge">${q.year} • Question ${examState.index + 1} of ${examState.questions.length}</span>
         <h3 style="font-size:16px;margin-bottom:12px;">${q.q}</h3>
-        <div>
-          ${q.options.map((opt, idx) => `
-            <button class="option-btn ${chosen === idx ? "selected" : ""}" onclick="pickExamOption(${idx})">
-              <span><strong>${String.fromCharCode(65 + idx)}.</strong> ${opt}</span>
-            </button>
-          `).join("")}
-        </div>
+        ${q.options.map((opt, idx) => `<button class="option-btn ${chosen === idx ? "selected" : ""}" onclick="pickExamOption(${idx})"><span><strong>${String.fromCharCode(65 + idx)}.</strong> ${opt}</span></button>`).join("")}
         <div class="btn-row">
           <button class="btn btn-outline btn-sm" onclick="prevExamQ()" ${examState.index === 0 ? "disabled" : ""}>← Previous</button>
           <button class="btn btn-outline btn-sm" onclick="nextExamQ()" ${examState.index === examState.questions.length - 1 ? "disabled" : ""}>Next →</button>
@@ -1220,96 +606,50 @@
       `;
     }
 
-    function pickExamOption(idx) {
-      if (!examState.started || examState.finished) return;
-      examState.selected[examState.index] = idx;
-      renderExamQuestion();
-    }
-
+    function pickExamOption(idx) { if (!examState.started || examState.finished) return; examState.selected[examState.index] = idx; renderExamQuestion(); }
     function prevExamQ() { if (examState.index > 0) { examState.index -= 1; renderExamQuestion(); } }
     function nextExamQ() { if (examState.index < examState.questions.length - 1) { examState.index += 1; renderExamQuestion(); } }
 
     async function submitExam() {
       if (examState.finished) return;
-      examState.finished = true;
-      examState.started = false;
-      clearInterval(examState.timerId);
+      examState.finished = true; examState.started = false; clearInterval(examState.timerId);
       document.getElementById("examTimerBadge").textContent = "✓ Completed";
-
       let correct = 0, wrong = 0, skipped = 0;
       examState.questions.forEach((q, idx) => {
         const ch = examState.selected[idx];
-        if (ch === undefined) skipped += 1;
-        else if (ch === q.ans) correct += 1;
-        else wrong += 1;
+        if (ch === undefined) skipped += 1; else if (ch === q.ans) correct += 1; else wrong += 1;
       });
-
       const total = examState.questions.length;
       const accuracy = total > 0 ? Math.round((correct / total) * 100) : 0;
-      const record = {
-        test_title: examState.bankName,
-        score_text: `${correct}/${total}`,
-        accuracy,
-        correct_count: correct,
-        wrong_count: wrong,
-        skipped_count: skipped,
-        created_at: new Date().toISOString().slice(0, 10)
-      };
-
-      addHistoryItem(record);
-      refreshStatsUI();
-      refreshHomeGoalUI();
+      const record = { test_title: examState.bankName, score_text: `${correct}/${total}`, accuracy, correct_count: correct, wrong_count: wrong, skipped_count: skipped, created_at: new Date().toISOString().slice(0, 10) };
+      addHistoryItem(record); refreshStatsUI(); refreshHomeGoalUI();
 
       document.getElementById("examContainer").innerHTML = `
         <span class="badge">RESULT SUMMARY</span>
         <h3 style="font-size:18px;margin-bottom:6px;">${examState.bankName}</h3>
-        <p style="font-size:13.5px;margin-bottom:10px;">
-          Score: <strong>${correct}/${total}</strong> • Accuracy: <strong>${accuracy}%</strong> • Correct: ${correct}, Wrong: ${wrong}, Skipped: ${skipped}
-        </p>
+        <p style="font-size:13.5px;margin-bottom:10px;">Score: <strong>${correct}/${total}</strong> • Accuracy: <strong>${accuracy}%</strong> • Correct: ${correct}, Wrong: ${wrong}, Skipped: ${skipped}</p>
         <div class="btn-row">
-          <button class="btn btn-primary btn-sm" onclick="prepareExamLobby(examState.bankName)">Retake / New Attempt</button>
+          <button class="btn btn-primary btn-sm" onclick="prepareExamLobby(examState.bankName)">Retake</button>
           <button class="btn btn-outline btn-sm" onclick="switchView('stats')">View Stats</button>
         </div>
       `;
 
       const student = getStudent();
-      if (student && student.id) {
+      if (student?.id) {
         try {
-          const res = await fetch(getApiBase() + "/api/tests/submit", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ student_id: student.id, ...record })
-          });
-          if (res.ok) setNotice("examSubmitNotice", "Attempt saved to backend database for " + student.name + ".", "ok");
-          else setNotice("examSubmitNotice", "Saved locally. Backend returned an error while saving.", "err");
-        } catch {
-          setNotice("examSubmitNotice", "Saved locally. Backend unreachable right now.", "");
-        }
-      } else {
-        setNotice("examSubmitNotice", "Saved locally. Login in Account tab to sync with database.", "");
+          const res = await fetch(getApiBase() + "/api/tests/submit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ student_id: student.id, ...record }) });
+          setNotice("examSubmitNotice", res.ok ? "Attempt saved to backend database." : "Saved locally; backend error.", res.ok ? "ok" : "err");
+        } catch { setNotice("examSubmitNotice", "Saved locally; backend unreachable.", ""); }
       }
     }
 
-    // PDF URL NORMALIZER & IN-PAGE VIEWER
     function normalizePdfUrl(rawUrl) {
       const url = (rawUrl || "").trim();
       if (!url) return { openUrl: "", embedUrl: "" };
-
       const driveMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
-      if (driveMatch) {
-        const id = driveMatch[1];
-        return {
-          openUrl: `https://drive.google.com/file/d/${id}/view`,
-          embedUrl: `https://drive.google.com/file/d/${id}/preview`
-        };
-      }
-
-      try {
-        const resolved = new URL(url, window.location.href).href;
-        return { openUrl: resolved, embedUrl: resolved };
-      } catch {
-        return { openUrl: url, embedUrl: url };
-      }
+      if (driveMatch) return { openUrl: `https://drive.google.com/file/d/${driveMatch[1]}/view`, embedUrl: `https://drive.google.com/file/d/${driveMatch[1]}/preview` };
+      try { const resolved = new URL(url, window.location.href).href; return { openUrl: resolved, embedUrl: resolved }; }
+      catch { return { openUrl: url, embedUrl: url }; }
     }
 
     async function loadNotes() {
@@ -1317,98 +657,58 @@
       let notes = DEFAULT_NOTES;
       try {
         const res = await fetch(getApiBase() + "/api/notes", { cache: "no-store" });
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data.notes) && data.notes.length) notes = data.notes;
-        }
-      } catch {
-        // Fallback to DEFAULT_NOTES offline
-      }
-
+        if (res.ok) { const data = await res.json(); if (Array.isArray(data.notes) && data.notes.length) notes = data.notes; }
+      } catch {}
       box.innerHTML = notes.map((n) => {
-        const { openUrl, embedUrl } = normalizePdfUrl(n.pdf_url);
+        const { openUrl, embedUrl } = normalizePdfUrl(n.pdf_url || n.url);
         return `
           <div class="card">
             <span class="badge">${n.subject || "Notes"}</span>
             <h3 style="font-size:15px;margin-bottom:6px;">${n.title}</h3>
-            <p style="font-size:12px;color:var(--muted);word-break:break-all;margin-bottom:10px;">
-              Link: <code>${openUrl || "Not set"}</code>
-            </p>
+            <p style="font-size:12px;color:var(--muted);word-break:break-all;margin-bottom:10px;">Link: <code>${openUrl || "Not set"}</code></p>
             <div class="btn-row">
-              ${openUrl
-                ? `<a class="btn btn-primary btn-sm" href="${openUrl}" target="_blank" rel="noopener">Open PDF</a>
-                   <button class="btn btn-amber btn-sm" onclick="openPdfViewer('${encodeURIComponent(embedUrl)}', '${encodeURIComponent(openUrl)}', '${encodeURIComponent(n.title || "PDF Viewer")}')">View PDF</button>`
-                : `<span style="font-size:12px;color:var(--danger);">PDF link missing</span>`
-              }
+              ${openUrl ? `<a class="btn btn-primary btn-sm" href="${openUrl}" target="_blank" rel="noopener">Open PDF</a>
+                <button class="btn btn-amber btn-sm" onclick="openPdfViewer('${encodeURIComponent(embedUrl)}','${encodeURIComponent(openUrl)}','${encodeURIComponent(n.title || "PDF Viewer")}')">View PDF</button>` : ""}
             </div>
-          </div>
-        `;
+          </div>`;
       }).join("");
     }
 
-    function openPdfViewer(encodedEmbedUrl, encodedOpenUrl, encodedTitle) {
-      const embedUrl = decodeURIComponent(encodedEmbedUrl);
-      const openUrl = decodeURIComponent(encodedOpenUrl);
-      const title = decodeURIComponent(encodedTitle);
-      const modal = document.getElementById("pdfViewerModal");
-      document.getElementById("pdfViewerTitle").textContent = title;
-      document.getElementById("pdfViewerExternal").href = openUrl;
-      document.getElementById("pdfViewerFrame").src = embedUrl;
-      modal.classList.add("open");
+    function openPdfViewer(encEmbed, encOpen, encTitle) {
+      document.getElementById("pdfViewerTitle").textContent = decodeURIComponent(encTitle);
+      document.getElementById("pdfViewerExternal").href = decodeURIComponent(encOpen);
+      document.getElementById("pdfViewerFrame").src = decodeURIComponent(encEmbed);
+      document.getElementById("pdfViewerModal").classList.add("open");
     }
-
-    function closePdfViewer() {
-      const modal = document.getElementById("pdfViewerModal");
-      document.getElementById("pdfViewerFrame").src = "";
-      modal.classList.remove("open");
-    }
+    function closePdfViewer() { document.getElementById("pdfViewerFrame").src = ""; document.getElementById("pdfViewerModal").classList.remove("open"); }
 
     function refreshStatsUI(customList = null) {
       const list = customList || getHistory();
       const totalExams = list.length;
-      const avgAcc = totalExams > 0 ? Math.round(list.reduce((acc, item) => acc + Number(item.accuracy || 0), 0) / totalExams) : 0;
-      const bestAcc = totalExams > 0 ? Math.max(...list.map(item => Number(item.accuracy || 0))) : 0;
+      const avgAcc = totalExams ? Math.round(list.reduce((a, x) => a + Number(x.accuracy || 0), 0) / totalExams) : 0;
+      const bestAcc = totalExams ? Math.max(...list.map(x => Number(x.accuracy || 0))) : 0;
       const pyqCount = getPracticedSet().size;
       const mins = Math.max(1, Math.round(Number(localStorage.getItem(KEYS.practiceSeconds) || "0") / 60));
-
       document.getElementById("statExamsCount").textContent = totalExams;
       document.getElementById("statAvgAcc").textContent = avgAcc + "%";
       document.getElementById("statBestAccSub").textContent = `Best: ${bestAcc}%`;
       document.getElementById("statPyqsChecked").textContent = `${pyqCount} / 52`;
-      document.getElementById("statTimeSpent").textContent = (localStorage.getItem(KEYS.practiceSeconds) ? mins + "m" : "0m");
-
-      const container = document.getElementById("historyListContainer");
-      if (!list.length) {
-        container.innerHTML = `<p style="font-size:13px;color:var(--muted);">No test attempts yet.</p>`;
-        return;
-      }
-
-      container.innerHTML = list.map(item => `
-        <div class="attempt-item">
-          <div>
-            <div style="font-weight:700;font-size:13.5px;">${item.test_title || "MCQ Exam"}</div>
-            <div style="font-size:12px;color:var(--muted);">Score: ${item.score_text || "-"} • ${String(item.created_at || "").slice(0, 10)}</div>
-          </div>
-          <span class="badge" style="margin:0;">${item.accuracy || 0}%</span>
-        </div>
-      `).join("");
+      document.getElementById("statTimeSpent").textContent = localStorage.getItem(KEYS.practiceSeconds) ? mins + "m" : "0m";
+      document.getElementById("historyListContainer").innerHTML = list.length
+        ? list.map(item => `<div class="attempt-item"><div><div style="font-weight:700;font-size:13.5px;">${item.test_title || "MCQ Exam"}</div><div style="font-size:12px;color:var(--muted);">Score: ${item.score_text || "-"} • ${String(item.created_at || "").slice(0, 10)}</div></div><span class="badge" style="margin:0;">${item.accuracy || 0}%</span></div>`).join("")
+        : `<p style="font-size:13px;color:var(--muted);">No test attempts yet.</p>`;
     }
 
     async function syncHistory(silent = false) {
       const st = getStudent();
-      if (!st || !st.id) {
-        if (!silent) setNotice("statsSyncNotice", "Login first in Account to sync history from database.", "err");
-        return;
-      }
+      if (!st?.id) { if (!silent) setNotice("statsSyncNotice", "Login first to sync history.", "err"); return; }
       try {
         const res = await fetch(`${getApiBase()}/api/tests/history/${st.id}`);
         const data = await res.json();
-        if (!res.ok) throw new Error(data.error || "Failed to fetch history");
+        if (!res.ok) throw new Error(data.error || "Failed");
         refreshStatsUI(data.history || []);
-        if (!silent) setNotice("statsSyncNotice", `Synced ${(data.history || []).length} attempts from database.`, "ok");
-      } catch (err) {
-        if (!silent) setNotice("statsSyncNotice", err.message, "err");
-      }
+        if (!silent) setNotice("statsSyncNotice", `Synced ${(data.history || []).length} attempts.`, "ok");
+      } catch (err) { if (!silent) setNotice("statsSyncNotice", err.message, "err"); }
     }
 
     async function checkApiHealth(silent = false) {
@@ -1417,14 +717,12 @@
       try {
         const res = await fetch(getApiBase() + "/api/health");
         if (!res.ok) throw new Error("HTTP " + res.status);
-        pill.textContent = "● Online";
-        pill.classList.add("online");
+        pill.textContent = "● Online"; pill.classList.add("online");
         heroStatus.textContent = `52 Voice Change PYQs (1998–2026) loaded • Backend Connected (${getApiBase()})`;
-        if (!silent) setNotice("apiNotice", "Connected to backend: " + getApiBase(), "ok");
+        if (!silent) setNotice("apiNotice", "Connected: " + getApiBase(), "ok");
         return true;
       } catch {
-        pill.textContent = "● Offline";
-        pill.classList.remove("online");
+        pill.textContent = "● Offline"; pill.classList.remove("online");
         heroStatus.textContent = `52 Voice Change PYQs (1998–2026) loaded • Offline / Local Mode`;
         if (!silent) setNotice("apiNotice", "Backend unreachable at " + getApiBase(), "err");
         return false;
@@ -1433,7 +731,7 @@
 
     function saveApiUrl() {
       const val = document.getElementById("apiUrlInput").value.trim();
-      if (!val) { setNotice("apiNotice", "Enter a valid URL first.", "err"); return; }
+      if (!val) { setNotice("apiNotice", "Enter a valid URL.", "err"); return; }
       localStorage.setItem(KEYS.apiUrl, val.replace(/\/+$/, ""));
       checkApiHealth(false);
     }
@@ -1447,120 +745,111 @@
     }
 
     async function registerStudent() {
-      const name = document.getElementById("regName").value.trim();
-      const email = document.getElementById("regEmail").value.trim();
-      const password = document.getElementById("regPassword").value;
-      const class_name = document.getElementById("regClass").value.trim() || "Class 10";
+      const payload = {
+        name: document.getElementById("regName").value.trim(),
+        email: document.getElementById("regEmail").value.trim(),
+        password: document.getElementById("regPassword").value,
+        class_name: document.getElementById("regClass").value.trim() || "Class 10"
+      };
       try {
-        const res = await fetch(getApiBase() + "/api/auth/register", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name, email, password, class_name })
-        });
+        const res = await fetch(getApiBase() + "/api/auth/register", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || "Registration failed");
-        setStudent(data.student);
-        setNotice("authNotice", "Registered & logged in as " + data.student.name, "ok");
-      } catch (err) {
-        setNotice("authNotice", err.message, "err");
-      }
+        setStudent(data.student); setNotice("authNotice", "Registered as " + data.student.name, "ok");
+      } catch (err) { setNotice("authNotice", err.message, "err"); }
     }
 
     async function loginStudent() {
-      const email = document.getElementById("loginEmail").value.trim();
-      const password = document.getElementById("loginPassword").value;
+      const payload = { email: document.getElementById("loginEmail").value.trim(), password: document.getElementById("loginPassword").value };
       try {
-        const res = await fetch(getApiBase() + "/api/auth/login", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email, password })
-        });
+        const res = await fetch(getApiBase() + "/api/auth/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || "Login failed");
-        setStudent(data.student);
-        setNotice("authNotice", "Welcome back, " + data.student.name, "ok");
+        setStudent(data.student); setNotice("authNotice", "Welcome back, " + data.student.name, "ok");
         syncHistory(true);
-      } catch (err) {
-        setNotice("authNotice", err.message, "err");
-      }
+      } catch (err) { setNotice("authNotice", err.message, "err"); }
     }
 
-    function logoutStudent() {
-      setStudent(null);
-      setNotice("authNotice", "Logged out.", "");
+    function logoutStudent() { setStudent(null); setNotice("authNotice", "Logged out.", ""); }
+
+    function lockAdminPanel() {
+      sessionStorage.removeItem(KEYS.adminKey);
+      document.getElementById("adminDashboardBox").classList.remove("unlocked");
+      setNotice("adminNotice", "Admin panel locked.", "");
     }
 
     async function loadAdminPanel() {
-      const key = document.getElementById("adminPassInput").value.trim() || localStorage.getItem(KEYS.adminKey) || "admin123";
-      localStorage.setItem(KEYS.adminKey, key);
+      const key = (document.getElementById("adminPassInput").value || sessionStorage.getItem(KEYS.adminKey) || "").trim();
+      if (!key) { setNotice("adminNotice", "Enter admin key (admin123).", "err"); return; }
       try {
-        const res = await fetch(getApiBase() + "/api/admin/overview", {
-          headers: { "X-Admin-Key": key }
-        });
+        const res = await fetch(getApiBase() + "/api/admin/overview", { headers: { "X-Admin-Key": key } });
         const data = await res.json();
-        if (!res.ok) throw new Error(data.error || "Unauthorized");
-        document.getElementById("adminDashboardBox").style.display = "block";
+        if (!res.ok) throw new Error(data.error || "Unauthorized — check Render ADMIN_KEY=admin123 (no space)");
+        sessionStorage.setItem(KEYS.adminKey, key);
+        document.getElementById("adminDashboardBox").classList.add("unlocked");
         document.getElementById("admStudents").textContent = data.counts?.students ?? 0;
         document.getElementById("admAttempts").textContent = data.counts?.attempts ?? 0;
         renderAdmNotes(data.notes || []);
-        setNotice("adminNotice", "Admin overview loaded.", "ok");
+        setNotice("adminNotice", "Admin panel unlocked.", "ok");
       } catch (err) {
+        document.getElementById("adminDashboardBox").classList.remove("unlocked");
         setNotice("adminNotice", err.message, "err");
       }
     }
 
     function renderAdmNotes(notes) {
-      const box = document.getElementById("admNotesList");
-      box.innerHTML = notes.map(n => `
+      document.getElementById("admNotesList").innerHTML = notes.map(n => `
         <div class="attempt-item">
-          <div>
-            <strong>[${n.subject}]</strong> ${n.title}
-            <div style="font-size:11.5px;color:var(--muted);word-break:break-all;">${n.pdf_url}</div>
-          </div>
+          <div><strong>[${n.subject}]</strong> ${n.title}<div style="font-size:11.5px;color:var(--muted);word-break:break-all;">${n.pdf_url}</div></div>
           <button class="btn btn-danger btn-sm" onclick="deletePdfNote(${n.id})">Delete</button>
         </div>
       `).join("");
     }
 
     async function addPdfNote() {
-      const key = localStorage.getItem(KEYS.adminKey) || "admin123";
+      const key = (sessionStorage.getItem(KEYS.adminKey) || document.getElementById("adminPassInput").value || "").trim();
+      if (!key) { setNotice("adminNotice", "Unlock Admin Panel with admin123 first.", "err"); return; }
       const subject = document.getElementById("admNoteSubject").value.trim();
       const title = document.getElementById("admNoteTitle").value.trim();
-      const pdf_url = document.getElementById("admNoteUrl").value.trim();
+      const file = document.getElementById("admNoteFile").files?.[0];
+      let pdf_url = document.getElementById("admNoteUrl").value.trim();
+
       try {
-        const res = await fetch(getApiBase() + "/api/admin/notes", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ subject, title, pdf_url })
-        });
+        let res;
+        if (file) {
+          const fd = new FormData();
+          fd.append("file", file);
+          fd.append("subject", subject || "English");
+          fd.append("title", title || file.name);
+          res = await fetch(getApiBase() + "/api/upload-pdf", { method: "POST", headers: { "X-Admin-Key": key }, body: fd });
+        } else {
+          res = await fetch(getApiBase() + "/api/admin/notes", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "X-Admin-Key": key },
+            body: JSON.stringify({ subject, title, pdf_url })
+          });
+        }
         const data = await res.json();
-        if (!res.ok) throw new Error(data.error || "Failed to add note");
+        if (!res.ok) throw new Error(data.error || "Unauthorized");
         document.getElementById("admNoteSubject").value = "";
         document.getElementById("admNoteTitle").value = "";
         document.getElementById("admNoteUrl").value = "";
-        setNotice("adminNotice", "Note added!", "ok");
+        document.getElementById("admNoteFile").value = "";
+        setNotice("adminNotice", "PDF note added!", "ok");
         loadAdminPanel();
         loadNotes();
-      } catch (err) {
-        setNotice("adminNotice", err.message, "err");
-      }
+      } catch (err) { setNotice("adminNotice", err.message, "err"); }
     }
 
     async function deletePdfNote(id) {
-      const key = localStorage.getItem(KEYS.adminKey) || "admin123";
+      const key = (sessionStorage.getItem(KEYS.adminKey) || "").trim();
       try {
-        const res = await fetch(`${getApiBase()}/api/admin/notes/${id}`, {
-          method: "DELETE",
-          headers: { "X-Admin-Key": key }
-        });
+        const res = await fetch(`${getApiBase()}/api/admin/notes/${id}`, { method: "DELETE", headers: { "X-Admin-Key": key } });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || "Delete failed");
         setNotice("adminNotice", "Note deleted.", "ok");
-        loadAdminPanel();
-        loadNotes();
-      } catch (err) {
-        setNotice("adminNotice", err.message, "err");
-      }
+        loadAdminPanel(); loadNotes();
+      } catch (err) { setNotice("adminNotice", err.message, "err"); }
     }
 
     function refreshHomeGoalUI() {
@@ -1569,7 +858,6 @@
       const hist = getHistory();
       const avgAcc = hist.length ? Math.round(hist.reduce((s, x) => s + Number(x.accuracy || 0), 0) / hist.length) : 0;
       const st = getStudent();
-
       document.getElementById("heroGreeting").textContent = `Welcome, ${st ? st.name.split(" ")[0] : "Asadul"}! 👋`;
       document.getElementById("goalPercentText").textContent = pct + "%";
       document.getElementById("goalPyqCount").textContent = `${pyqCount} / 52 Voice PYQs Practiced`;
@@ -1577,17 +865,11 @@
       document.getElementById("homePillAcc").textContent = `Avg Accuracy: ${avgAcc}%`;
       document.getElementById("homePillTests").textContent = `Tests Taken: ${hist.length}`;
       document.getElementById("homePillUser").textContent = `Student: ${st ? st.name : "Guest"}`;
-      document.getElementById("sessionStatusText").textContent = st
-        ? `Logged in as ${st.name} (${st.email})`
-        : "Not logged in (using local browser storage)";
+      document.getElementById("sessionStatusText").textContent = st ? `Logged in as ${st.name} (${st.email})` : "Not logged in (using local browser storage)";
     }
 
-    function refreshAllUI() {
-      refreshHomeGoalUI();
-      refreshStatsUI();
-    }
+    function refreshAllUI() { refreshHomeGoalUI(); refreshStatsUI(); }
 
-    // Boot
     refreshAllUI();
     prepareExamLobby("Voice Change PYQs (52)");
     loadNotes();
